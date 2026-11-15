@@ -321,9 +321,6 @@ function renderTolTable(tolData) {
             ${sign}${yoy.toFixed(2)}%
           </span>
         </td>
-        <td class="py-2.5 px-3 text-slate-500 dark:text-slate-400 text-[11px]">
-          Damped Holt-Winters Gate Flow
-        </td>
       </tr>
     `;
   }).join('');
