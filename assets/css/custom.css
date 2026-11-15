@@ -918,7 +918,7 @@ html.dark #main-content .bg-white {
 }
 
 /* ==============================================================================
-   ANIMASI MENONJOL (POP & BULGE ELEVATION) PADA SEMUA KPI CARD DI SELURUH HALAMAN
+   ANIMASI HALUS & TIPIS (SUBTLE HOVER LIFT) PADA SEMUA KPI CARD DI SELURUH HALAMAN
    ============================================================================== */
 .kpi-card,
 #executive-kpi-cards > div,
@@ -929,14 +929,14 @@ html.dark #main-content .bg-white {
 #sec-integritas .grid > div,
 #view-map .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 > div {
   position: relative;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s ease !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s ease,
+              border-color 0.2s ease !important;
   will-change: transform, box-shadow;
   cursor: pointer;
 }
 
-/* Efek Menonjol (Pop-up Lift & Scale) saat Kursor Diarahkan */
+/* Efek Tipis & Halus saat Kursor Diarahkan (Subtle 2.5px Lift, Tidak Terlalu Dalam) */
 .kpi-card:hover,
 #executive-kpi-cards > div:hover,
 #executive-tol-cards > div:hover,
@@ -946,14 +946,14 @@ html.dark #main-content .bg-white {
 #sec-integritas .grid > div:hover,
 #view-map .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 > div:hover,
 #main-content .hover\:border-gov-azure\/40:hover {
-  transform: translateY(-6px) scale(1.02) !important;
-  z-index: 20 !important;
-  border-color: #0080FF !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 56, 130, 0.16),
-              0 10px 10px -5px rgba(0, 56, 130, 0.08) !important;
+  transform: translateY(-2.5px) !important;
+  z-index: 10 !important;
+  border-color: rgba(0, 128, 255, 0.6) !important;
+  box-shadow: 0 6px 16px -2px rgba(0, 56, 130, 0.09),
+              0 2px 5px -1px rgba(0, 0, 0, 0.04) !important;
 }
 
-/* Efek Menonjol Mode Gelap (Dark Mode Glow & Deep Shadow) */
+/* Efek Tipis & Halus Mode Gelap (Dark Mode Soft Elevation) */
 html.dark .kpi-card:hover,
 html.dark #executive-kpi-cards > div:hover,
 html.dark #executive-tol-cards > div:hover,
@@ -963,9 +963,9 @@ html.dark #jaringan-kpi-cards > div:hover,
 html.dark #sec-integritas .grid > div:hover,
 html.dark #view-map .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 > div:hover,
 html.dark #main-content .hover\:border-gov-azure\/40:hover {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.75),
-              0 0 20px rgba(56, 189, 248, 0.22) !important;
+  border-color: rgba(56, 189, 248, 0.6) !important;
+  box-shadow: 0 6px 18px -2px rgba(0, 0, 0, 0.5),
+              0 0 10px rgba(56, 189, 248, 0.12) !important;
 }
 
 /* Feedback tactile saat card ditekan */
@@ -977,7 +977,7 @@ html.dark #main-content .hover\:border-gov-azure\/40:hover {
 #jaringan-kpi-cards > div:active,
 #sec-integritas .grid > div:active,
 #view-map .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 > div:active {
-  transform: translateY(-2px) scale(0.99) !important;
+  transform: translateY(-0.5px) !important;
 }
 
 /* 3. Tombol & Kontrol Halus */

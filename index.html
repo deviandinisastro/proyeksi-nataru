@@ -2670,56 +2670,57 @@
             </div>
           </div>
 
-          <!-- Tab Selector: Tol vs Arteri & Controls -->
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80">
-            <div class="flex items-center gap-2" role="tablist">
+          <!-- Tab Selector: Tol vs Arteri & Controls (Satu Baris Memanjang Presisi) -->
+          <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80">
+            <!-- Sisi Kiri: Switch Moda Tol & Arteri -->
+            <div class="flex items-center gap-2 shrink-0" role="tablist">
               <button 
                 id="btn-tab-tol43" 
                 type="button" 
-                class="px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-2 bg-gov-navy text-white shadow-xs"
+                class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-2 bg-gov-navy text-white shadow-xs shrink-0"
                 onclick="switchJaringanTab('tol')"
               >
                 <i data-lucide="milestone" class="w-3.5 h-3.5"></i>
-                <span>43 Gerbang Tol Pantauan</span>
+                <span>43 Gerbang Tol</span>
                 <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-extrabold">24,76 Jt Kend.</span>
               </button>
               <button 
                 id="btn-tab-arteri44" 
                 type="button" 
-                class="px-4 py-2 text-xs font-semibold rounded-lg transition-all flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
+                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shrink-0"
                 onclick="switchJaringanTab('arteri')"
               >
                 <i data-lucide="route" class="w-3.5 h-3.5"></i>
-                <span>44 Ruas Jalan Arteri Pantauan</span>
+                <span>44 Ruas Arteri</span>
                 <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-extrabold border border-slate-200 dark:border-slate-600">33,12 Jt Kend.</span>
               </button>
             </div>
 
-            <!-- Search & Filter Controls -->
-            <div class="flex items-center gap-2 flex-wrap">
+            <!-- Sisi Kanan: Filter Wilayah & Search Box -->
+            <div class="flex items-center gap-2 shrink-0">
               <!-- Dropdown Filter Wilayah / Provinsi -->
-              <div class="flex items-center gap-1.5">
-                <label for="select-jaringan-prov" class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase">Wilayah:</label>
-                <select id="select-jaringan-prov" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold rounded-lg px-2.5 py-1.5 text-gov-text dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-gov-azure/40 cursor-pointer" title="Pilih Wilayah / Provinsi">
-                  <option value="ALL">Semua Wilayah</option>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <label for="select-jaringan-prov" class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase">Provinsi:</label>
+                <select id="select-jaringan-prov" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold rounded-lg px-2.5 py-1.5 text-gov-text dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-gov-azure/40 cursor-pointer min-w-[140px] max-w-[185px]" title="Pilih Provinsi">
+                  <option value="ALL">Semua Provinsi (43)</option>
                 </select>
               </div>
 
               <!-- Search Bar dengan Auto-Complete Datalist Nama Titik -->
-              <div class="relative min-w-[220px]">
-                <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400"></i>
+              <div class="relative w-44 sm:w-56 shrink-0">
+                <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400"></i>
                 <input 
                   id="input-jaringan-search" 
                   type="text" 
                   list="jaringan-search-datalist"
-                  placeholder="Cari nama gerbang tol, ruas, atau kota..." 
-                  class="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs placeholder-slate-400 dark:placeholder-slate-500 text-gov-text dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-gov-azure/40"
+                  placeholder="Cari nama gerbang, ruas..." 
+                  class="w-full pl-7 pr-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs placeholder-slate-400 dark:placeholder-slate-500 text-gov-text dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-gov-azure/40"
                 />
                 <datalist id="jaringan-search-datalist"></datalist>
               </div>
 
               <!-- Tombol Reset Filter -->
-              <button id="btn-reset-jaringan" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs transition-all active:scale-95" title="Reset Filter">
+              <button id="btn-reset-jaringan" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs transition-all active:scale-95 shrink-0" title="Reset Filter">
                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
               </button>
             </div>
