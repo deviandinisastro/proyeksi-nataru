@@ -2697,27 +2697,29 @@
 
             <!-- Search & Filter Controls -->
             <div class="flex items-center gap-2 flex-wrap">
-              <!-- Dropdown Filter Provinsi -->
+              <!-- Dropdown Filter Wilayah / Provinsi -->
               <div class="flex items-center gap-1.5">
-                <label for="select-jaringan-prov" class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase">Provinsi:</label>
-                <select id="select-jaringan-prov" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold rounded-lg px-2.5 py-1.5 text-gov-text dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-gov-azure/40">
-                  <option value="ALL">Semua Provinsi</option>
+                <label for="select-jaringan-prov" class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase">Wilayah:</label>
+                <select id="select-jaringan-prov" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold rounded-lg px-2.5 py-1.5 text-gov-text dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-gov-azure/40 cursor-pointer" title="Pilih Wilayah / Provinsi">
+                  <option value="ALL">Semua Wilayah</option>
                 </select>
               </div>
 
-              <!-- Search Bar -->
-              <div class="relative min-w-[200px]">
+              <!-- Search Bar dengan Auto-Complete Datalist Nama Titik -->
+              <div class="relative min-w-[220px]">
                 <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400"></i>
                 <input 
                   id="input-jaringan-search" 
                   type="text" 
-                  placeholder="Cari tol / arteri / provinsi..." 
+                  list="jaringan-search-datalist"
+                  placeholder="Cari nama gerbang tol, ruas, atau kota..." 
                   class="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs placeholder-slate-400 dark:placeholder-slate-500 text-gov-text dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-gov-azure/40"
                 />
+                <datalist id="jaringan-search-datalist"></datalist>
               </div>
 
               <!-- Tombol Reset Filter -->
-              <button id="btn-reset-jaringan" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs" title="Reset Filter">
+              <button id="btn-reset-jaringan" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs transition-all active:scale-95" title="Reset Filter">
                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
               </button>
             </div>

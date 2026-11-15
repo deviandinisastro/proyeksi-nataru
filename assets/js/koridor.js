@@ -668,14 +668,29 @@ function populateJaringanProvDropdown(dataList) {
   const select = document.getElementById('select-jaringan-prov');
   if (!select) return;
 
+  const isTol = jaringanState.activeTab === 'tol';
+  const unitName = isTol ? 'Gerbang Tol' : 'Ruas Arteri';
   const provs = Array.from(new Set(dataList.map(d => d.provinsi).filter(Boolean))).sort();
-  select.innerHTML = `<option value="ALL">Semua Provinsi (${dataList.length})</option>` +
+
+  select.innerHTML = `<option value="ALL">Semua Wilayah (${provs.length} Provinsi • ${dataList.length} ${unitName})</option>` +
     provs.map(p => {
       const count = dataList.filter(d => d.provinsi === p).length;
-      return `<option value="${p}">${p} (${count})</option>`;
+      return `<option value="${p}">${p} (${count} ${unitName})</option>`;
     }).join('');
 
+  if (!provs.includes(jaringanState.selectedProv)) {
+    jaringanState.selectedProv = 'ALL';
+  }
   select.value = jaringanState.selectedProv;
+
+  // Isi datalist untuk auto-complete pencarian nama titik
+  populateJaringanSearchDatalist(dataList);
+}
+
+function populateJaringanSearchDatalist(dataList) {
+  const datalist = document.getElementById('jaringan-search-datalist');
+  if (!datalist) return;
+  datalist.innerHTML = dataList.map(d => `<option value="${formatNamaJaringan(d.nama)}">${d.provinsi || ''}</option>`).join('');
 }
 
 /**
@@ -780,8 +795,9 @@ function renderJaringanTable(filteredData, isTol, totalCount) {
   if (!tbody) return;
 
   const typeLabel = isTol ? 'Gerbang Tol' : 'Ruas Jalan Arteri';
+  const provSuffix = jaringanState.selectedProv !== 'ALL' ? ` (Wilayah: ${jaringanState.selectedProv})` : '';
   if (counterEl) {
-    counterEl.textContent = `Menampilkan ${filteredData.length} dari ${totalCount} ${typeLabel}`;
+    counterEl.textContent = `Menampilkan ${filteredData.length} dari ${totalCount} ${typeLabel}${provSuffix}`;
   }
 
   if (filteredData.length === 0) {
