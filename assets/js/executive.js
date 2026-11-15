@@ -59,79 +59,79 @@ function renderKPISection(kpi) {
 
   container.innerHTML = `
     <!-- KPI 1: Total Proyeksi Penumpang -->
-    <div class="bg-white p-5 rounded-xl border border-gov-border shadow-xs hover:border-gov-azure/40 transition-all flex flex-col justify-between">
+    <div class="kpi-card bg-white dark:bg-slate-900 p-5 rounded-xl border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
       <div>
-        <div class="flex items-start justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold text-gov-muted uppercase tracking-wider leading-tight">Total Proyeksi<br>Penumpang</span>
-          <span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <div class="flex items-start justify-between gap-2 mb-2 min-h-[36px]">
+          <span class="text-xs font-semibold text-gov-muted dark:text-slate-400 uppercase tracking-wider leading-tight">Total Proyeksi<br>Penumpang</span>
+          <span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
             ${formatPercent(kpi.pertumbuhan_penumpang_pct)} YoY
           </span>
         </div>
-        <div class="text-2xl font-extrabold text-gov-navy num-tabular mb-1">
+        <div class="text-2xl font-extrabold text-gov-navy dark:text-sky-300 num-tabular mb-1">
           ${formatNumber(kpi.total_penumpang_2026)}
-          <span class="text-xs font-normal text-gov-muted">orang</span>
+          <span class="text-xs font-normal text-gov-muted dark:text-slate-400">orang</span>
         </div>
       </div>
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-gov-muted">
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-gov-muted dark:text-slate-400">
         <span>Realisasi Baseline 2025:</span>
-        <span class="font-semibold text-slate-700 num-tabular">${formatNumber(kpi.total_penumpang_2025)} orang</span>
+        <span class="font-semibold text-slate-700 dark:text-slate-300 num-tabular">${formatNumber(kpi.total_penumpang_2025)} orang</span>
       </div>
     </div>
 
     <!-- KPI 2: Puncak Arus Mudik -->
-    <div class="bg-white p-5 rounded-xl border border-gov-border shadow-xs hover:border-gov-azure/40 transition-all flex flex-col justify-between">
+    <div class="kpi-card bg-white dark:bg-slate-900 p-5 rounded-xl border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
       <div>
-        <div class="flex items-start justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold text-gov-muted uppercase tracking-wider leading-tight">Proyeksi Puncak<br>Mudik</span>
-          <span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+        <div class="flex items-start justify-between gap-2 mb-2 min-h-[36px]">
+          <span class="text-xs font-semibold text-gov-muted dark:text-slate-400 uppercase tracking-wider leading-tight">Proyeksi Puncak<br>Mudik</span>
+          <span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
             Siaga Puncak 1
           </span>
         </div>
-        <div class="text-2xl font-extrabold text-slate-900 num-tabular mb-1">
+        <div class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 num-tabular mb-1">
           ${kpi.puncak_mudik_hari}
         </div>
       </div>
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-gov-muted">
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-gov-muted dark:text-slate-400">
         <span>Beban Puncak Proyeksi:</span>
-        <span class="font-bold text-gov-navy num-tabular">${formatNumber(kpi.puncak_mudik_vol)} orang/hari</span>
+        <span class="font-bold text-gov-navy dark:text-sky-400 num-tabular">${formatNumber(kpi.puncak_mudik_vol)} orang/hari</span>
       </div>
     </div>
 
     <!-- KPI 3: Puncak Arus Balik -->
-    <div class="bg-white p-5 rounded-xl border border-gov-border shadow-xs hover:border-gov-azure/40 transition-all flex flex-col justify-between">
+    <div class="kpi-card bg-white dark:bg-slate-900 p-5 rounded-xl border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
       <div>
-        <div class="flex items-start justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold text-gov-muted uppercase tracking-wider leading-tight">Proyeksi Puncak<br>Balik</span>
-          <span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+        <div class="flex items-start justify-between gap-2 mb-2 min-h-[36px]">
+          <span class="text-xs font-semibold text-gov-muted dark:text-slate-400 uppercase tracking-wider leading-tight">Proyeksi Puncak<br>Balik</span>
+          <span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
             Siaga Puncak 2
           </span>
         </div>
-        <div class="text-2xl font-extrabold text-slate-900 num-tabular mb-1">
+        <div class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 num-tabular mb-1">
           ${kpi.puncak_balik_hari}
         </div>
       </div>
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-gov-muted">
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-gov-muted dark:text-slate-400">
         <span>Beban Puncak Proyeksi:</span>
-        <span class="font-bold text-gov-navy num-tabular">${formatNumber(kpi.puncak_balik_vol)} orang/hari</span>
+        <span class="font-bold text-gov-navy dark:text-sky-400 num-tabular">${formatNumber(kpi.puncak_balik_vol)} orang/hari</span>
       </div>
     </div>
 
     <!-- KPI 4: Moda Tertinggi & Total Sarana -->
-    <div class="bg-white p-5 rounded-xl border border-gov-border shadow-xs hover:border-gov-azure/40 transition-all flex flex-col justify-between">
+    <div class="kpi-card bg-white dark:bg-slate-900 p-5 rounded-xl border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
       <div>
-        <div class="flex items-start justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold text-gov-muted uppercase tracking-wider leading-tight">Proyeksi Laju<br>Tertinggi</span>
-          <span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-gov-azure_light text-gov-azure border border-blue-200">
+        <div class="flex items-start justify-between gap-2 mb-2 min-h-[36px]">
+          <span class="text-xs font-semibold text-gov-muted dark:text-slate-400 uppercase tracking-wider leading-tight">Proyeksi Laju<br>Tertinggi</span>
+          <span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded text-[11px] font-bold bg-gov-azure_light dark:bg-blue-900/30 text-gov-azure dark:text-sky-300 border border-blue-200 dark:border-blue-800">
             ${formatPercent(kpi.moda_tertinggi_pct)} YoY
           </span>
         </div>
-        <div class="text-xl font-extrabold text-slate-900 truncate mb-1">
+        <div class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 truncate mb-1">
           ${kpi.moda_tertinggi_nama}
         </div>
       </div>
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-gov-muted">
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-gov-muted dark:text-slate-400">
         <span>Total Proyeksi Sarana (7 Moda):</span>
-        <span class="font-bold text-slate-800 num-tabular">${formatNumber(kpi.total_sarana_2026)} unit</span>
+        <span class="font-bold text-slate-800 dark:text-slate-200 num-tabular">${formatNumber(kpi.total_sarana_2026)} unit</span>
       </div>
     </div>
   `;

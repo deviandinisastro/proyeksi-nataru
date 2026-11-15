@@ -64,83 +64,91 @@ function renderTitikKritisKPIs(tolData, asdpData) {
 
   container.innerHTML = `
     <!-- Card 1: Tol Keluar Jakarta -->
-    <div class="kpi-card p-4 rounded-xl bg-white border border-gov-border shadow-xs hover:border-gov-azure/40 transition-all">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] font-bold text-gov-muted uppercase tracking-wider">Tol Keluar Jakarta</span>
-        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
-          Arus Mudik
-        </span>
+    <div class="kpi-card p-4 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Tol Keluar Jakarta</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+            Arus Mudik
+          </span>
+        </div>
+        <div class="text-2xl font-extrabold text-gov-navy dark:text-sky-300 num-tabular mb-1">
+          ${formatNumber(totKeluarTol)}
+        </div>
+        <div class="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-semibold mb-2">
+          <span>+${keluarGrowth}%</span>
+          <span class="text-slate-400 dark:text-slate-500 font-normal">vs Realisasi 2025</span>
+        </div>
       </div>
-      <div class="text-2xl font-extrabold text-gov-navy num-tabular mb-1">
-        ${formatNumber(totKeluarTol)}
-      </div>
-      <div class="flex items-center gap-1.5 text-xs text-emerald-700 font-semibold">
-        <span>+${keluarGrowth}%</span>
-        <span class="text-slate-400 font-normal">vs Realisasi 2025</span>
-      </div>
-      <p class="text-[11px] text-gov-muted mt-2 border-t border-slate-100 pt-2">
+      <p class="text-[11px] text-gov-muted dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-2 leading-tight">
         Total arus 4 gerbang tol utama menuju Jawa, Bandung, Merak & Puncak.
       </p>
     </div>
 
     <!-- Card 2: Tol Masuk Jakarta -->
-    <div class="kpi-card p-4 rounded-xl bg-white border border-gov-border shadow-xs hover:border-gov-azure/40 transition-all">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] font-bold text-gov-muted uppercase tracking-wider">Tol Masuk Jakarta</span>
-        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-200">
-          Arus Balik
-        </span>
+    <div class="kpi-card p-4 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Tol Masuk Jakarta</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+            Arus Balik
+          </span>
+        </div>
+        <div class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 num-tabular mb-1">
+          ${formatNumber(totMasukTol)}
+        </div>
+        <div class="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-semibold mb-2">
+          <span>+${masukGrowth}%</span>
+          <span class="text-slate-400 dark:text-slate-500 font-normal">vs Realisasi 2025</span>
+        </div>
       </div>
-      <div class="text-2xl font-extrabold text-slate-900 num-tabular mb-1">
-        ${formatNumber(totMasukTol)}
-      </div>
-      <div class="flex items-center gap-1.5 text-xs text-emerald-700 font-semibold">
-        <span>+${masukGrowth}%</span>
-        <span class="text-slate-400 font-normal">vs Realisasi 2025</span>
-      </div>
-      <p class="text-[11px] text-gov-muted mt-2 border-t border-slate-100 pt-2">
+      <p class="text-[11px] text-gov-muted dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-2 leading-tight">
         Arus balik terpadat di GT Cikupa (Merak) & GT Cikatama (Trans Jawa).
       </p>
     </div>
 
     <!-- Card 3: Penyeberangan Merak - Bakauheni -->
-    <div class="kpi-card p-4 rounded-xl bg-white border border-gov-border shadow-xs hover:border-gov-azure/40 transition-all">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] font-bold text-gov-muted uppercase tracking-wider">Lintas Selat Sunda</span>
-        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-800 border border-purple-200">
-          Merak - Bakauheni
-        </span>
+    <div class="kpi-card p-4 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Lintas Selat Sunda</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+            Merak - Bakauheni
+          </span>
+        </div>
+        <div class="text-2xl font-extrabold text-purple-900 dark:text-purple-300 num-tabular mb-1">
+          ${formatNumber(merak.proyeksi_total_2026 || 0)}
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-2">
+          <span class="text-blue-700 dark:text-sky-400 font-bold">${formatNumber(merak.proyeksi_mobil_r4 || 0)} R4</span>
+          <span class="text-slate-300 dark:text-slate-600">|</span>
+          <span class="text-amber-700 dark:text-amber-400 font-bold">${formatNumber(merak.proyeksi_motor_r2 || 0)} R2</span>
+        </div>
       </div>
-      <div class="text-2xl font-extrabold text-purple-900 dark:text-purple-300 num-tabular mb-1">
-        ${formatNumber(merak.proyeksi_total_2026 || 0)}
-      </div>
-      <div class="flex items-center gap-2 text-xs text-slate-600 font-medium">
-        <span class="text-blue-700 font-bold">${formatNumber(merak.proyeksi_mobil_r4 || 0)} R4</span>
-        <span class="text-slate-300">|</span>
-        <span class="text-amber-700 font-bold">${formatNumber(merak.proyeksi_motor_r2 || 0)} R2</span>
-      </div>
-      <p class="text-[11px] text-gov-muted mt-2 border-t border-slate-100 pt-2">
+      <p class="text-[11px] text-gov-muted dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-2 leading-tight">
         65% volume didominasi mobil pribadi. Buffer zone KM 43 & KM 68A diaktifkan.
       </p>
     </div>
 
     <!-- Card 4: Penyeberangan Ketapang - Gilimanuk -->
-    <div class="kpi-card p-4 rounded-xl bg-white border border-gov-border shadow-xs hover:border-gov-azure/40 transition-all">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] font-bold text-gov-muted uppercase tracking-wider">Lintas Selat Bali</span>
-        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-800 border border-purple-200">
-          Ketapang - Gilimanuk
-        </span>
+    <div class="kpi-card p-4 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Lintas Selat Bali</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+            Ketapang - Gilimanuk
+          </span>
+        </div>
+        <div class="text-2xl font-extrabold text-purple-900 dark:text-purple-300 num-tabular mb-1">
+          ${formatNumber(ketapang.proyeksi_total_2026 || 0)}
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-2">
+          <span class="text-blue-700 dark:text-sky-400 font-bold">${formatNumber(ketapang.proyeksi_mobil_r4 || 0)} R4</span>
+          <span class="text-slate-300 dark:text-slate-600">|</span>
+          <span class="text-amber-700 dark:text-amber-400 font-bold">${formatNumber(ketapang.proyeksi_motor_r2 || 0)} R2</span>
+        </div>
       </div>
-      <div class="text-2xl font-extrabold text-purple-900 dark:text-purple-300 num-tabular mb-1">
-        ${formatNumber(ketapang.proyeksi_total_2026 || 0)}
-      </div>
-      <div class="flex items-center gap-2 text-xs text-slate-600 font-medium">
-        <span class="text-blue-700 font-bold">${formatNumber(ketapang.proyeksi_mobil_r4 || 0)} R4</span>
-        <span class="text-slate-300">|</span>
-        <span class="text-amber-700 font-bold">${formatNumber(ketapang.proyeksi_motor_r2 || 0)} R2</span>
-      </div>
-      <p class="text-[11px] text-gov-muted mt-2 border-t border-slate-100 pt-2">
+      <p class="text-[11px] text-gov-muted dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-2 leading-tight">
         Akses utama wisata Bali via darat dengan porsi pemotor (R2) mencapai 35%.
       </p>
     </div>
@@ -724,66 +732,86 @@ function renderJaringanKPIs(fullData, isTol) {
 
   container.innerHTML = `
     <!-- Card 1: Total Realisasi 2025 -->
-    <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs">
-      <div class="flex items-center justify-between mb-1.5">
-        <span class="text-[10px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Realisasi 2025 (${titlePrefix})</span>
-        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeColor} border">
-          Baseline Posko
-        </span>
+    <div class="kpi-card p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-1.5 min-h-[22px]">
+          <span class="text-[10px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Realisasi 2025 (${titlePrefix})</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeColor} border leading-none">
+            Baseline Posko
+          </span>
+        </div>
+        <div class="text-xl font-extrabold text-slate-800 dark:text-slate-100 num-tabular mb-0.5">
+          ${formatNumber(totReal)}
+        </div>
+        <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1 truncate">
+          Total Kendaraan Realisasi
+        </div>
       </div>
-      <div class="text-xl font-extrabold text-slate-800 dark:text-slate-100 num-tabular mb-0.5">
-        ${formatNumber(totReal)}
-      </div>
-      <p class="text-[10px] text-gov-muted dark:text-slate-400">
+      <p class="text-[10px] text-gov-muted dark:text-slate-400 leading-tight">
         Total volume kendaraan selama 18 hari masa posko Nataru 2024/2025.
       </p>
     </div>
 
     <!-- Card 2: Total Proyeksi 2026 -->
-    <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs">
-      <div class="flex items-center justify-between mb-1.5">
-        <span class="text-[10px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Proyeksi 2026 (${titlePrefix})</span>
-        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gov-navy text-white">
-          Damped HW
-        </span>
+    <div class="kpi-card p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-1.5 min-h-[22px]">
+          <span class="text-[10px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Proyeksi 2026 (${titlePrefix})</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gov-navy text-white leading-none">
+            Damped HW
+          </span>
+        </div>
+        <div class="text-xl font-extrabold text-gov-navy dark:text-sky-400 num-tabular mb-0.5">
+          ${formatNumber(totProy)}
+        </div>
+        <div class="text-[11px] font-semibold text-gov-navy dark:text-sky-400 mb-1 truncate">
+          Total Kendaraan Proyeksi
+        </div>
       </div>
-      <div class="text-xl font-extrabold text-gov-navy dark:text-sky-400 num-tabular mb-0.5">
-        ${formatNumber(totProy)}
-      </div>
-      <p class="text-[10px] text-gov-muted dark:text-slate-400">
+      <p class="text-[10px] text-gov-muted dark:text-slate-400 leading-tight">
         Estimasi arus kendaraan Nataru 2026/2027 dengan peredam kapasitas jalan riil.
       </p>
     </div>
 
     <!-- Card 3: Pertumbuhan YoY -->
-    <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs">
-      <div class="flex items-center justify-between mb-1.5">
-        <span class="text-[10px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Pertumbuhan YoY</span>
-        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-          Tren Makro
-        </span>
+    <div class="kpi-card p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-1.5 min-h-[22px]">
+          <span class="text-[10px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Pertumbuhan YoY</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 leading-none">
+            Tren Makro
+          </span>
+        </div>
+        <div class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 num-tabular mb-0.5">
+          +${growth}%
+        </div>
+        <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mb-1 truncate">
+          Kenaikan Beban Agregat
+        </div>
       </div>
-      <div class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 num-tabular mb-0.5">
-        +${growth}%
-      </div>
-      <p class="text-[10px] text-gov-muted dark:text-slate-400">
+      <p class="text-[10px] text-gov-muted dark:text-slate-400 leading-tight">
         Kenaikan beban volume lalu lintas agregat dibanding realisasi tahun lalu.
       </p>
     </div>
 
     <!-- Card 4: Titik #1 Terpadat -->
-    <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs">
-      <div class="flex items-center justify-between mb-1.5">
-        <span class="text-[10px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">#1 Titik Paling Padat</span>
-        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
-          Rank 1 (${top1.share_pct}%)
-        </span>
+    <div class="kpi-card p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-1.5 min-h-[22px]">
+          <span class="text-[10px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">#1 Titik Paling Padat</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 leading-none">
+            Rank 1 (${top1.share_pct}%)
+          </span>
+        </div>
+        <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400 num-tabular mb-0.5">
+          ${formatNumber(top1.proyeksi_2026 || 0)}
+        </div>
+        <div class="text-[11px] font-bold text-rose-700 dark:text-rose-300 truncate mb-1" title="${top1RawName}">
+          ${top1CleanName}
+        </div>
       </div>
-      <div class="text-sm font-extrabold text-rose-700 dark:text-rose-400 mb-0.5" title="${top1RawName}">
-        ${top1CleanName}
-      </div>
-      <p class="text-[10px] text-gov-muted dark:text-slate-400">
-        ${formatNumber(top1.proyeksi_2026 || 0)} Kendaraan &bull; ${top1.provinsi || '-'}
+      <p class="text-[10px] text-gov-muted dark:text-slate-400 truncate leading-tight">
+        ${top1.provinsi || '-'} &bull; Beban volume tertinggi koridor jalan.
       </p>
     </div>
   `;

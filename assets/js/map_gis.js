@@ -463,15 +463,17 @@ function refreshMapLayers() {
 
   // Simpul Terpadat #1 sesuai filter moda (Gunakan properti .nama & .moda_label resmi)
   const topNode = filteredNodes[0] || null;
-  if (summaryTopNodeEl && topNode) {
+  if (topNode) {
     const nodeName = topNode.nama || topNode.nama_simpul || 'Simpul Pantauan';
     const fullName = topNode.moda_label ? `${topNode.moda_label} ${nodeName}` : nodeName;
-    summaryTopNodeEl.innerText = fullName;
-    summaryTopNodeEl.title = fullName;
-  }
-  if (summaryTopVolEl && topNode) {
     const shareOfModa = ((topNode.proyeksi_2026 / officialProj) * 100).toFixed(2).replace('.', ',');
-    summaryTopVolEl.innerText = `${formatNumber(topNode.proyeksi_2026)} Orang (${shareOfModa}% Beban)`;
+    if (summaryTopVolEl) {
+      summaryTopVolEl.innerText = `${formatNumber(topNode.proyeksi_2026)} Orang`;
+    }
+    if (summaryTopNodeEl) {
+      summaryTopNodeEl.innerText = `${fullName} \u2022 ${shareOfModa}% Beban`;
+      summaryTopNodeEl.title = `${fullName} (${shareOfModa}% Beban)`;
+    }
   }
 
   if (volEl) {
