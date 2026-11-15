@@ -22,6 +22,7 @@ let showHeatmap = true;
 let showMarkers = true;
 let mapInitialized = false;
 let markersMap = {};
+let pinnedMarker = null;
 let currentSpatialNodes = [];
 let spatialSearchQuery = '';
 
@@ -166,6 +167,18 @@ function initLeafletMap() {
 
   // Pasang Basemap Resmi (Default OpenStreetMap Standar Detail)
   applyBasemap(currentBasemapType, true);
+
+  // Reset status pin saat popup tertutup (lewat tombol close 'x' atau klik area peta kosong)
+  mapInstance.on('popupclose', function(e) {
+    if (pinnedMarker && (!e.popup || e.popup === pinnedMarker.getPopup())) {
+      pinnedMarker = null;
+    }
+  });
+
+  // Saat area peta kosong diklik, lepaskan status pin
+  mapInstance.on('click', function() {
+    pinnedMarker = null;
+  });
 }
 
 /**
@@ -527,6 +540,7 @@ function renderEqualMarkers(nodes) {
   if (!markerLayerGroup) return;
   markerLayerGroup.clearLayers();
   markersMap = {};
+  pinnedMarker = null;
 
   if (!showMarkers) return;
 
@@ -549,13 +563,30 @@ function renderEqualMarkers(nodes) {
       fillOpacity: 0.95
     });
 
-    // Efek Hover: Membesar Halus & Membuka Popup Card Lengkap (Tanpa Double Tooltip)
+    // Efek Hover Preview Sementara & Pinning Permanen Saat Titik Diklik
     marker.on('mouseover', function() {
       this.setStyle({ radius: 6.5, weight: 2.2, fillOpacity: 1.0 });
-      this.openPopup();
+      // Tampilkan popup tooltip sementara jika belum ada titik yang dikunci (pinned) dengan klik
+      if (!pinnedMarker) {
+        this.openPopup();
+      }
     });
+
     marker.on('mouseout', function() {
       this.setStyle({ radius: UNIFORM_RADIUS, weight: isTop10 ? 1.8 : 1.1, fillOpacity: 0.95 });
+      // Langsung tutup popup jika titik ini belum diklik (hanya sementara saat kursor melintas)
+      if (!pinnedMarker) {
+        this.closePopup();
+      }
+    });
+
+    marker.on('click', function(e) {
+      // Saat titik diklik, kunci (pin) agar popup tetap muncul permanen
+      pinnedMarker = this;
+      this.openPopup();
+      if (e && e.originalEvent) {
+        L.DomEvent.stopPropagation(e);
+      }
     });
 
     // Badge Peringkat Dinamis Sesuai Filter Moda yang Sedang Dipilih
@@ -620,7 +651,12 @@ function renderEqualMarkers(nodes) {
       </div>
     `;
 
-    marker.bindPopup(popupHtml, { maxWidth: 340, minWidth: 260 });
+    marker.bindPopup(popupHtml, { 
+      maxWidth: 340, 
+      minWidth: 260, 
+      autoPan: false, 
+      closeButton: true 
+    });
     markerLayerGroup.addLayer(marker);
     if (node.id) {
       markersMap[node.id] = marker;
@@ -757,6 +793,7 @@ window.focusMapNode = function(id) {
   setTimeout(() => {
     const marker = markersMap[id];
     if (marker) {
+      pinnedMarker = marker; // Kunci (pin) marker agar popup tetap terbuka permanen
       marker.openPopup();
     }
   }, 1100);
