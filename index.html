@@ -850,7 +850,7 @@
 
 
 
-          <div class="lg:col-span-5 bg-white p-5 rounded-xl border border-gov-border shadow-xs flex flex-col">
+          <div class="lg:col-span-6 bg-white p-5 rounded-xl border border-gov-border shadow-xs flex flex-col">
 
 
 
@@ -870,7 +870,7 @@
 
 
 
-                  Pangsa Moda Proyeksi Penumpang 2026
+                  Pangsa Moda &amp; Estimasi Sarana Nataru 2026/2027
 
 
 
@@ -878,7 +878,7 @@
 
 
 
-                <p class="text-[11px] text-gov-muted mt-0.5">Proporsi proyeksi 18,46 juta penumpang dari 5 moda transportasi</p>
+                <p class="text-[11px] text-gov-muted mt-0.5">Rekapitulasi proyeksi 18,46 juta penumpang &amp; 421.470 estimasi sarana operasi (5 moda)</p>
 
 
 
@@ -886,7 +886,7 @@
 
 
 
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">
 
 
 
@@ -926,27 +926,31 @@
 
 
 
-                  <tr class="text-[10px] uppercase font-bold text-slate-500 border-b border-slate-200 bg-slate-50">
+                  <tr class="text-[10.5px] uppercase font-bold text-slate-500 border-b border-slate-200 bg-slate-50">
 
 
 
-                    <th class="py-2 px-3">Moda Transportasi</th>
+                    <th class="py-2.5 px-2">Moda</th>
 
 
 
-                    <th class="py-2 px-3 text-right">Realisasi 2025</th>
+                    <th class="py-2.5 px-2 text-right whitespace-nowrap">Real. 2025</th>
 
 
 
-                    <th class="py-2 px-3 text-right">Proyeksi 2026</th>
+                    <th class="py-2.5 px-2 text-right whitespace-nowrap">Proyeksi 2026</th>
 
 
 
-                    <th class="py-2 px-3 text-right">YoY</th>
+                    <th class="py-2.5 px-2 text-right whitespace-nowrap">YoY</th>
 
 
 
-                    <th class="py-2 px-3 text-right">Porsi (%)</th>
+                    <th class="py-2.5 px-2 text-right whitespace-nowrap">Porsi</th>
+
+
+
+                    <th class="py-2.5 px-2 text-right whitespace-nowrap">Sarana Operasi</th>
 
 
 
@@ -982,19 +986,19 @@
 
 
 
-          <!-- Kolom Kanan: Kalender Deteksi Dini 18 Hari Posko (7 Cols) -->
+          <!-- Kolom Kanan: Kalender Deteksi Dini 18 Hari Posko (6 Cols) -->
 
 
 
-          <div class="lg:col-span-7 bg-white p-5 rounded-xl border border-gov-border shadow-xs flex flex-col">
+          <div class="lg:col-span-6 bg-white p-5 rounded-xl border border-gov-border shadow-xs flex flex-col">
 
 
 
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-gov-border">
+            <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-gov-border">
 
 
 
-              <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
 
 
 
@@ -1010,7 +1014,7 @@
 
 
 
-                <div>
+                <div class="min-w-0">
 
 
 
@@ -1026,7 +1030,7 @@
 
 
 
-                  <p class="text-[11px] text-gov-muted mt-0.5">Jadwal kronologis H-7 s/d H+10 estimasi volume proyeksi & status kesiagaan</p>
+                  <p class="text-[11px] text-gov-muted mt-0.5 truncate">Jadwal kronologis H-7 s/d H+10 estimasi volume proyeksi &amp; status kesiagaan</p>
 
 
 
@@ -1038,63 +1042,111 @@
 
 
 
-              
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap shrink-0">
 
 
 
-              <!-- Quick Status Counters -->
+                18 Hari
 
 
 
-              <div class="flex items-center gap-1.5 text-[10px] font-bold">
+              </span>
 
 
 
-                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
+            </div>
 
 
 
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <!-- Bar Filter Interaktif Status Kesiagaan (Klik untuk Menyaring Hari) -->
 
 
 
-                  <span id="count-status-normal">-</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
 
 
 
-                </span>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 pl-1.5">Filter Status:</span>
 
 
 
-                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1">
+              <div id="ew-status-filter-bar" class="flex flex-wrap items-center gap-1.5">
 
 
 
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                <button type="button" data-ew-filter="ALL" class="ew-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer bg-gov-navy text-white shadow-2xs flex items-center gap-1.5">
 
 
 
-                  <span id="count-status-waspada">-</span>
+                  <span>Semua</span>
 
 
 
-                </span>
+                  <span id="count-status-all" class="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20">18</span>
 
 
 
-                <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 flex items-center gap-1">
+                </button>
 
 
 
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                <button type="button" data-ew-filter="NORMAL" class="ew-filter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 flex items-center gap-1.5">
 
 
 
-                  <span id="count-status-siaga">-</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
 
 
 
-                </span>
+                  <span>Normal</span>
+
+
+
+                  <span id="count-status-normal" class="font-bold">6</span>
+
+
+
+                </button>
+
+
+
+                <button type="button" data-ew-filter="WASPADA" class="ew-filter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer bg-white dark:bg-slate-900 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 flex items-center gap-1.5">
+
+
+
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+
+
+
+                  <span>Waspada</span>
+
+
+
+                  <span id="count-status-waspada" class="font-bold">9</span>
+
+
+
+                </button>
+
+
+
+                <button type="button" data-ew-filter="SIAGA" class="ew-filter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer bg-white dark:bg-slate-900 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/80 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-1.5">
+
+
+
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+
+
+
+                  <span>Siaga Puncak</span>
+
+
+
+                  <span id="count-status-siaga" class="font-bold">3</span>
+
+
+
+                </button>
 
 
 
@@ -2102,8 +2154,8 @@
                 <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                 <span class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider truncate">Simpul Paling Padat (#1)</span>
               </div>
-              <div class="text-xl font-extrabold text-amber-600 dark:text-amber-400 num-tabular tracking-tight mt-1 truncate" id="gis-summary-top-vol">1.571.492 Orang</div>
-              <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block truncate" id="gis-summary-top-node">Bandara Soekarno-Hatta &bull; 8,51% Pangsa</span>
+              <div class="text-xl font-extrabold text-amber-600 dark:text-amber-400 num-tabular tracking-tight mt-1 truncate" id="gis-summary-top-vol">1.507.363 Orang</div>
+              <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block truncate" id="gis-summary-top-node">Bandara Soekarno-Hatta &bull; 8,16% Pangsa</span>
             </div>
             <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 flex items-center justify-center shrink-0 text-amber-600 dark:text-amber-400 shadow-2xs">
               <i data-lucide="crown" class="w-5 h-5"></i>
@@ -2191,7 +2243,7 @@
 
 
 
-                <span class="text-[11px] text-gov-muted dark:text-slate-400 leading-tight">68,4% volume terpusat di koridor Jawa & Lintas Penyeberangan Selat Sunda.</span>
+                <span class="text-[11px] text-gov-muted dark:text-slate-400 leading-tight">59,7% volume simpul terpusat di koridor Pulau Jawa &amp; Lintas Penyeberangan Selat Sunda.</span>
 
 
 
@@ -2219,7 +2271,7 @@
 
 
 
-                <span class="text-[11px] text-gov-muted dark:text-slate-400 leading-tight">Bandara Soetta (1,57 jt org) & Stasiun Pasar Senen (624 rb org).</span>
+                <span class="text-[11px] text-gov-muted dark:text-slate-400 leading-tight">Bandara Soetta (1,51 jt org), Pelabuhan Bakauheni (724 rb org), &amp; Stasiun Yogyakarta (266 rb org).</span>
 
 
 
@@ -2247,7 +2299,7 @@
 
 
 
-                <span class="text-[11px] text-gov-muted dark:text-slate-400 leading-tight">GT Cikatama (813 rb kendaraan) & Pelabuhan Merak (612 rb kendaraan).</span>
+                <span class="text-[11px] text-gov-muted dark:text-slate-400 leading-tight">GT Cikupa Masuk Jkt (1,23 jt kend.), GT Cikatama Keluar Jkt (805 rb kend.), &amp; Lintas Merak&ndash;Bakauheni (612 rb kend.).</span>
 
 
 
@@ -3112,7 +3164,7 @@
 
 
 
-                  <span>+3,45% YoY</span>
+                  <span>+3,44% YoY</span>
 
 
 
@@ -3793,7 +3845,7 @@
 
 
 
-                Total nasional tumbuh <strong>+3,45% YoY</strong> (dari 17.848.066 menjadi 18.462.913). Pertumbuhan tertinggi terjadi pada Angkutan Jalan (<strong>+8,65%</strong>) dan Kereta Api (<strong>+5,00%</strong>).
+                Total nasional tumbuh <strong>+3,44% YoY</strong> (dari 17.848.066 menjadi 18.462.913). Pertumbuhan tertinggi terjadi pada Angkutan Jalan (<strong>+8,65%</strong>) dan Kereta Api (<strong>+5,00%</strong>).
 
 
 
@@ -4850,7 +4902,7 @@
 
 
 
-                6. Matriks Rekapitulasi Komparasi 12 Indikator Multimoda Nasional 2026/2027
+                7. Matriks Rekapitulasi Komparasi 12 Indikator Multimoda Nasional 2026/2027
 
 
 

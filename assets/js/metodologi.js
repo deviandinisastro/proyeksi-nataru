@@ -42,7 +42,7 @@ const MATRIKS_INDIKATOR_DATA = [
     udara: '+2,31%',
     asdp: '+0,63%',
     laut: '+0,63%',
-    total: '+3,45%'
+    total: '+3,44%'
   },
   {
     indikator: '4. Pangsa Pasar Antar-Moda (Modal Share)',

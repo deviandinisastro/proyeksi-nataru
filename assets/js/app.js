@@ -208,7 +208,7 @@ function toggleTheme() {
         if (typeof renderTolChart === 'function') renderTolChart(data.titik_kritis_tol || []);
         if (typeof renderAsdpChart === 'function') renderAsdpChart(data.titik_kritis_asdp || []);
       } else if (currentTab === 'executive') {
-        if (typeof renderModaShareSection === 'function') renderModaShareSection(data.modal_share || []);
+        if (typeof renderModaShareSection === 'function') renderModaShareSection(data.makro_penumpang || [], data.makro_sarana || []);
       } else if (currentTab === 'harian') {
         if (typeof updateHarianView === 'function') updateHarianView();
       } else if (currentTab === 'simpul') {

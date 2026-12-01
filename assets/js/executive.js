@@ -24,7 +24,7 @@ function renderExecutiveModule() {
 
   // Render komponen utama
   renderKPISection(data.kpi_summary);
-  renderModaShareSection(data.makro_penumpang);
+  renderModaShareSection(data.makro_penumpang, data.makro_sarana);
   renderEarlyWarningSection(data.early_warning_calendar);
   renderCriticalInfrastructureSection(data.titik_kritis_tol, data.titik_kritis_asdp);
 
@@ -141,15 +141,31 @@ function renderKPISection(kpi) {
  * 2. Render Donut Chart Pangsa Moda Penumpang & Tabel Ringkasan
  * (Sesuai Pedoman Visual INA Digital: 2D Donut Chart Bersih & Presisi)
  */
-function renderModaShareSection(makroList) {
+function renderModaShareSection(makroList, makroSaranaList = []) {
   const chartEl = document.getElementById('chart-moda-share');
   const tableEl = document.getElementById('table-moda-share');
   if (!chartEl || !makroList) return;
 
+  // Urutkan 5 moda dari volume proyeksi terbesar ke terkecil (Udara -> KA -> ASDP -> Jalan -> Laut)
+  const sortedMakro = [...makroList].sort((a, b) => (b.proyeksi_2026 || 0) - (a.proyeksi_2026 || 0));
+
+  // Pemetaan Estimasi Sarana Operasi 5 Moda Angkutan Umum dari makro_sarana JSON
+  const SARANA_UNITS = {
+    'Angkutan Udara': 'flight',
+    'Kereta Api': 'KA',
+    'Angkutan SDP': 'trip',
+    'Angkutan Jalan': 'bus',
+    'Angkutan Laut': 'kapal'
+  };
+  const saranaByModa = {};
+  (makroSaranaList || []).forEach(s => {
+    saranaByModa[s.moda] = s.proyeksi_2026 || 0;
+  });
+
   const isDark = document.documentElement.classList.contains('dark');
-  const labels = makroList.map(m => m.label);
-  const values = makroList.map(m => m.proyeksi_2026);
-  const colors = makroList.map(m => INA_MODA_COLORS[m.label] || INA_MODA_COLORS[m.moda] || m.color);
+  const labels = sortedMakro.map(m => m.label);
+  const values = sortedMakro.map(m => m.proyeksi_2026);
+  const colors = sortedMakro.map(m => INA_MODA_COLORS[m.label] || INA_MODA_COLORS[m.moda] || m.color);
 
   // Plotly 2D Donut Chart (Standar HCI & Visualisasi Data Pemerintah)
   const plotData = [{
@@ -190,31 +206,46 @@ function renderModaShareSection(makroList) {
     syncCalendarTableHeight();
   });
 
-  // Tabel Rincian Pangsa Moda
+  // Tabel Rincian Pangsa Moda & Estimasi Sarana Operasi
   if (tableEl) {
-    const rowsHtml = makroList.map(m => {
+    const COMPACT_MODA_LABELS = {
+      'Angkutan Udara': 'Angkutan Udara',
+      'Kereta Api': 'Kereta Api',
+      'Angkutan SDP': 'Penyeberangan (ASDP)',
+      'Angkutan Jalan': 'Angkutan Jalan',
+      'Angkutan Laut': 'Angkutan Laut'
+    };
+    let totalSarana5Moda = 0;
+    const rowsHtml = sortedMakro.map(m => {
       const modeColor = INA_MODA_COLORS[m.label] || INA_MODA_COLORS[m.moda] || m.color;
+      const displayLabel = COMPACT_MODA_LABELS[m.moda] || m.label;
+      const saranaVol = saranaByModa[m.moda] || 0;
+      const saranaUnit = SARANA_UNITS[m.moda] || 'unit';
+      totalSarana5Moda += saranaVol;
       return `
-        <tr class="hover:bg-slate-50/80 transition-colors border-b border-slate-100 last:border-b-0">
-          <td class="py-2.5 px-3">
+        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-100 dark:border-slate-800 last:border-b-0">
+          <td class="py-2.5 px-2">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${modeColor}"></span>
-              <span class="font-semibold text-slate-800">${m.label}</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-100 leading-tight">${displayLabel}</span>
             </div>
           </td>
-          <td class="py-2.5 px-3 text-right num-tabular text-slate-600 font-medium">${formatNumber(m.realisasi_2025)}</td>
-          <td class="py-2.5 px-3 text-right num-tabular text-gov-navy font-bold">${formatNumber(m.proyeksi_2026)}</td>
-          <td class="py-2.5 px-3 text-right num-tabular font-semibold ${m.pertumbuhan_pct >= 5 ? 'text-emerald-600' : 'text-slate-700'}">
+          <td class="py-2.5 px-2 text-right num-tabular text-slate-600 dark:text-slate-300 font-medium whitespace-nowrap">${formatNumber(m.realisasi_2025)}</td>
+          <td class="py-2.5 px-2 text-right num-tabular text-gov-navy dark:text-sky-300 font-bold whitespace-nowrap">${formatNumber(m.proyeksi_2026)}</td>
+          <td class="py-2.5 px-2 text-right num-tabular font-semibold whitespace-nowrap ${m.pertumbuhan_pct >= 5 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'}">
             ${formatPercent(m.pertumbuhan_pct)}
           </td>
-          <td class="py-2.5 px-3 text-right num-tabular font-bold text-gov-azure">${m.porsi_share_pct.toLocaleString('id-ID')}%</td>
+          <td class="py-2.5 px-2 text-right num-tabular font-bold text-gov-azure dark:text-sky-400 whitespace-nowrap">${m.porsi_share_pct.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</td>
+          <td class="py-2.5 px-2 text-right num-tabular font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
+            ${formatNumber(saranaVol)} <span class="text-[11px] font-normal text-slate-500 dark:text-slate-400">${saranaUnit}</span>
+          </td>
         </tr>
       `;
     }).join('');
 
     // Baris Total Keseluruhan (Menghubungkan langsung dengan KPI Card di atas, Responsif Mode Terang & Gelap)
-    const total2025 = makroList.reduce((acc, m) => acc + (m.realisasi_2025 || 0), 0);
-    const total2026 = makroList.reduce((acc, m) => acc + (m.proyeksi_2026 || 0), 0);
+    const total2025 = sortedMakro.reduce((acc, m) => acc + (m.realisasi_2025 || 0), 0);
+    const total2026 = sortedMakro.reduce((acc, m) => acc + (m.proyeksi_2026 || 0), 0);
     const totalGrowth = total2025 > 0 ? ((total2026 - total2025) / total2025) * 100 : 0;
 
     const rowBg = isDark ? 'rgba(30, 41, 59, 0.75)' : '#F8FAFC';
@@ -224,14 +255,16 @@ function renderModaShareSection(makroList) {
     const textProyeksi = isDark ? '#38BDF8' : '#003882';
     const textGrowth = totalGrowth >= 0 ? (isDark ? '#34D399' : '#047857') : (isDark ? '#F87171' : '#B91C1C');
     const textShare = isDark ? '#60A5FA' : '#0284C7';
+    const textSarana = isDark ? '#E2E8F0' : '#1E293B';
 
     const totalRowHtml = `
       <tr class="font-bold border-t-2 transition-colors" style="background-color: ${rowBg} !important; border-top: 2px solid ${rowBorder} !important;">
-        <td class="py-2.5 px-3 uppercase tracking-wide text-[11px] font-extrabold" style="color: ${textLabel} !important;">TOTAL KESELURUHAN</td>
-        <td class="py-2.5 px-3 text-right num-tabular font-bold" style="color: ${textRealisasi} !important;">${formatNumber(total2025)}</td>
-        <td class="py-2.5 px-3 text-right num-tabular font-black" style="color: ${textProyeksi} !important;">${formatNumber(total2026)}</td>
-        <td class="py-2.5 px-3 text-right num-tabular font-bold" style="color: ${textGrowth} !important;">${formatPercent(totalGrowth)}</td>
-        <td class="py-2.5 px-3 text-right num-tabular font-extrabold" style="color: ${textShare} !important;">100,00%</td>
+        <td class="py-2.5 px-2 uppercase tracking-wide text-[11px] font-extrabold whitespace-nowrap" style="color: ${textLabel} !important;">TOTAL 5 MODA</td>
+        <td class="py-2.5 px-2 text-right num-tabular font-bold whitespace-nowrap" style="color: ${textRealisasi} !important;">${formatNumber(total2025)}</td>
+        <td class="py-2.5 px-2 text-right num-tabular font-black whitespace-nowrap" style="color: ${textProyeksi} !important;">${formatNumber(total2026)}</td>
+        <td class="py-2.5 px-2 text-right num-tabular font-bold whitespace-nowrap" style="color: ${textGrowth} !important;">${formatPercent(totalGrowth)}</td>
+        <td class="py-2.5 px-2 text-right num-tabular font-extrabold whitespace-nowrap" style="color: ${textShare} !important;">100,00%</td>
+        <td class="py-2.5 px-2 text-right num-tabular font-extrabold whitespace-nowrap" style="color: ${textSarana} !important;">${formatNumber(totalSarana5Moda)} <span class="text-[11px] font-semibold">unit</span></td>
       </tr>
     `;
 
@@ -240,28 +273,89 @@ function renderModaShareSection(makroList) {
 }
 
 /**
- * 3. Render Kalender Kesiagaan Operasional Posko (18 Hari)
+ * 3. Render Kalender Kesiagaan Operasional Posko (18 Hari) + Filter Interaktif
  */
-function renderEarlyWarningSection(ewCalendar) {
+let ewActiveFilter = 'ALL'; // 'ALL' | 'NORMAL' | 'WASPADA' | 'SIAGA'
+let ewCalendarCache = [];
+let ewFilterBound = false;
+
+function getEarlyWarningCategory(item) {
+  const s = (item.status_kesiagaan || '').toUpperCase();
+  if (s.includes('MERAH') || s.includes('KRITIS') || s.includes('PUNCAK')) return 'SIAGA';
+  if (s.includes('KUNING') || s.includes('PADAT') || s.includes('WASPADA')) return 'WASPADA';
+  return 'NORMAL';
+}
+
+function updateEarlyWarningFilterStyles() {
+  const buttons = document.querySelectorAll('#ew-status-filter-bar .ew-filter-btn');
+  buttons.forEach(btn => {
+    const key = btn.getAttribute('data-ew-filter');
+    const isActive = key === ewActiveFilter;
+    // Reset base classes
+    btn.className = 'ew-filter-btn px-2.5 py-1 rounded-md text-[11px] transition-all cursor-pointer flex items-center gap-1.5 ';
+    if (key === 'ALL') {
+      btn.className += isActive
+        ? 'font-bold bg-gov-navy text-white shadow-2xs border border-gov-navy'
+        : 'font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
+    } else if (key === 'NORMAL') {
+      btn.className += isActive
+        ? 'font-bold bg-emerald-600 text-white shadow-2xs border border-emerald-600 ring-2 ring-emerald-200 dark:ring-emerald-900'
+        : 'font-semibold bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/40';
+    } else if (key === 'WASPADA') {
+      btn.className += isActive
+        ? 'font-bold bg-amber-500 text-white shadow-2xs border border-amber-500 ring-2 ring-amber-200 dark:ring-amber-900'
+        : 'font-semibold bg-white dark:bg-slate-900 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40';
+    } else if (key === 'SIAGA') {
+      btn.className += isActive
+        ? 'font-bold bg-rose-600 text-white shadow-2xs border border-rose-600 ring-2 ring-rose-200 dark:ring-rose-900'
+        : 'font-semibold bg-white dark:bg-slate-900 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/80 hover:bg-rose-50 dark:hover:bg-rose-950/40';
+    }
+    // Sesuaikan warna titik indikator agar tetap kontras saat tombol aktif
+    const dot = btn.querySelector('span.rounded-full.w-2');
+    if (dot) {
+      if (isActive) {
+        dot.className = 'w-2 h-2 rounded-full bg-white';
+      } else {
+        const dotColor = key === 'NORMAL' ? 'bg-emerald-500' : (key === 'WASPADA' ? 'bg-amber-500' : 'bg-rose-500');
+        dot.className = `w-2 h-2 rounded-full ${dotColor}`;
+      }
+    }
+  });
+}
+
+function bindEarlyWarningFilters() {
+  if (ewFilterBound) return;
+  const bar = document.getElementById('ew-status-filter-bar');
+  if (!bar) return;
+
+  bar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ew-filter-btn');
+    if (!btn) return;
+    const clickedKey = btn.getAttribute('data-ew-filter');
+    // Klik status yang sama lagi akan otomatis reset ke Semua (18 Hari)
+    if (clickedKey !== 'ALL' && ewActiveFilter === clickedKey) {
+      ewActiveFilter = 'ALL';
+    } else {
+      ewActiveFilter = clickedKey;
+    }
+    updateEarlyWarningFilterStyles();
+    renderEarlyWarningRows();
+  });
+  ewFilterBound = true;
+}
+
+function renderEarlyWarningRows() {
   const container = document.getElementById('executive-early-warning-table');
-  const countNormalEl = document.getElementById('count-status-normal');
-  const countWaspadaEl = document.getElementById('count-status-waspada');
-  const countSiagaEl = document.getElementById('count-status-siaga');
+  if (!container || !ewCalendarCache) return;
 
-  if (!container || !ewCalendar) return;
+  const filtered = ewActiveFilter === 'ALL'
+    ? ewCalendarCache
+    : ewCalendarCache.filter(item => getEarlyWarningCategory(item) === ewActiveFilter);
 
-  let normalCount = 0;
-  let waspadaCount = 0;
-  let siagaCount = 0;
-
-  const rows = ewCalendar.map((item) => {
-    const isNormal = item.status_kesiagaan.includes('HIJAU') || item.status_kesiagaan.includes('LANCAR');
-    const isWaspada = item.status_kesiagaan.includes('KUNING') || item.status_kesiagaan.includes('PADAT');
-    const isSiaga = item.status_kesiagaan.includes('MERAH') || item.status_kesiagaan.includes('KRITIS');
-
-    if (isNormal) normalCount++;
-    else if (isWaspada) waspadaCount++;
-    else if (isSiaga) siagaCount++;
+  const rows = filtered.map((item) => {
+    const cat = getEarlyWarningCategory(item);
+    const isSiaga = cat === 'SIAGA';
+    const isWaspada = cat === 'WASPADA';
 
     let badgeClass = 'badge-normal';
     let statusLabel = 'Lancar / Normal';
@@ -282,19 +376,19 @@ function renderEarlyWarningSection(ewCalendar) {
     const isPeakHighlight = item.hari_posko === 'H-1' || item.hari_posko === 'H+9';
 
     return `
-      <tr class="hover:bg-slate-50 transition-colors border-b border-slate-100 ${isPeakHighlight ? 'bg-amber-50/40' : ''}">
+      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-100 dark:border-slate-800 ${isPeakHighlight ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''}">
         <td class="py-2.5 px-3 whitespace-nowrap">
           <div class="flex items-center gap-2">
-            <span class="font-extrabold ${isPeakHighlight ? 'text-amber-800' : 'text-slate-800'} num-tabular text-xs">
+            <span class="font-extrabold ${isPeakHighlight ? 'text-amber-800 dark:text-amber-300' : 'text-slate-800 dark:text-slate-100'} num-tabular text-xs">
               ${item.hari_posko}
             </span>
-            ${isPeakHighlight ? '<span class="px-1.5 py-0.2 text-[9px] font-bold bg-amber-200 text-amber-900 rounded">PUNCAK</span>' : ''}
+            ${isPeakHighlight ? '<span class="px-1.5 py-0.2 text-[9px] font-bold bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 rounded">PUNCAK</span>' : ''}
           </div>
         </td>
-        <td class="py-2.5 px-3 text-slate-700 whitespace-nowrap text-xs">
+        <td class="py-2.5 px-3 text-slate-700 dark:text-slate-300 whitespace-nowrap text-xs">
           ${item.hari_pekan}
         </td>
-        <td class="py-2.5 px-3 text-right num-tabular font-bold text-gov-navy text-xs">
+        <td class="py-2.5 px-3 text-right num-tabular font-bold text-gov-navy dark:text-sky-300 text-xs">
           ${formatNumber(item.proyeksi_total_penumpang)}
         </td>
         <td class="py-2.5 px-3 whitespace-nowrap">
@@ -303,7 +397,7 @@ function renderEarlyWarningSection(ewCalendar) {
             <span>${statusLabel}</span>
           </div>
         </td>
-        <td class="py-2.5 px-3 text-slate-600 text-xs leading-snug">
+        <td class="py-2.5 px-3 text-slate-600 dark:text-slate-400 text-xs leading-snug">
           ${item.rekomendasi_operasional}
         </td>
       </tr>
@@ -311,10 +405,38 @@ function renderEarlyWarningSection(ewCalendar) {
   }).join('');
 
   container.innerHTML = rows;
+  const scrollWrap = document.getElementById('container-early-warning');
+  if (scrollWrap) scrollWrap.scrollTop = 0;
+}
 
-  if (countNormalEl) countNormalEl.innerText = `${normalCount} Hari`;
-  if (countWaspadaEl) countWaspadaEl.innerText = `${waspadaCount} Hari`;
-  if (countSiagaEl) countSiagaEl.innerText = `${siagaCount} Hari`;
+function renderEarlyWarningSection(ewCalendar) {
+  const countAllEl = document.getElementById('count-status-all');
+  const countNormalEl = document.getElementById('count-status-normal');
+  const countWaspadaEl = document.getElementById('count-status-waspada');
+  const countSiagaEl = document.getElementById('count-status-siaga');
+
+  if (!ewCalendar) return;
+  ewCalendarCache = ewCalendar;
+
+  let normalCount = 0;
+  let waspadaCount = 0;
+  let siagaCount = 0;
+
+  ewCalendar.forEach((item) => {
+    const cat = getEarlyWarningCategory(item);
+    if (cat === 'NORMAL') normalCount++;
+    else if (cat === 'WASPADA') waspadaCount++;
+    else if (cat === 'SIAGA') siagaCount++;
+  });
+
+  if (countAllEl) countAllEl.innerText = `${ewCalendar.length}`;
+  if (countNormalEl) countNormalEl.innerText = `${normalCount}`;
+  if (countWaspadaEl) countWaspadaEl.innerText = `${waspadaCount}`;
+  if (countSiagaEl) countSiagaEl.innerText = `${siagaCount}`;
+
+  bindEarlyWarningFilters();
+  updateEarlyWarningFilterStyles();
+  renderEarlyWarningRows();
 }
 
 /**
