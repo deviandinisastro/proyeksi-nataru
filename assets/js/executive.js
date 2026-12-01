@@ -374,6 +374,14 @@ function renderEarlyWarningRows() {
     }
 
     const isPeakHighlight = item.hari_posko === 'H-1' || item.hari_posko === 'H+9';
+    const ewDateMap = {
+      'H-7': '18 Des', 'H-6': '19 Des', 'H-5': '20 Des', 'H-4': '21 Des',
+      'H-3': '22 Des', 'H-2': '23 Des', 'H-1': '24 Des', 'H': '25 Des',
+      'H+1': '26 Des', 'H+2': '27 Des', 'H+3': '28 Des', 'H+4': '29 Des',
+      'H+5': '30 Des', 'H+6': '31 Des', 'H+7': '1 Jan', 'H+8': '2 Jan',
+      'H+9': '3 Jan', 'H+10': '4 Jan'
+    };
+    const dateLabel = ewDateMap[item.hari_posko] || '';
 
     return `
       <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-100 dark:border-slate-800 ${isPeakHighlight ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''}">
@@ -386,7 +394,7 @@ function renderEarlyWarningRows() {
           </div>
         </td>
         <td class="py-2.5 px-3 text-slate-700 dark:text-slate-300 whitespace-nowrap text-xs">
-          ${item.hari_pekan}
+          <span class="font-semibold">${dateLabel}</span> <span class="text-slate-500 dark:text-slate-400">(${item.hari_pekan})</span>
         </td>
         <td class="py-2.5 px-3 text-right num-tabular font-bold text-gov-navy dark:text-sky-300 text-xs">
           ${formatNumber(item.proyeksi_total_penumpang)}

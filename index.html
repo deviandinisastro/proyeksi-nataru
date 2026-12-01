@@ -1506,15 +1506,31 @@
 
 
 
-        <!-- Grafik Time-Series Plotly -->
+        <!-- 4 Kartu Ringkasan Dinamis Modul 2 (Otomatis Mengikuti Metrik & Moda Aktif) -->
 
 
 
-        <div class="p-5 bg-white border border-gov-border rounded-xl shadow-xs">
+        <div id="harian-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
 
 
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-3 border-b border-gov-border">
+          <!-- Diisi dinamis oleh harian.js -->
+
+
+
+        </div>
+
+
+
+        <!-- Grafik Time-Series Plotly (Batang & Garis) -->
+
+
+
+        <div class="p-5 bg-white dark:bg-slate-900 border border-gov-border dark:border-slate-800 rounded-xl shadow-xs">
+
+
+
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3 pb-3 border-b border-gov-border dark:border-slate-800">
 
 
 
@@ -1522,15 +1538,15 @@
 
 
 
-              <h3 class="text-sm font-bold text-gov-text flex items-center gap-2">
+              <h3 class="text-sm font-bold text-gov-text dark:text-slate-100 flex items-center gap-2">
 
 
 
-                <i data-lucide="line-chart" class="w-4 h-4 text-gov-azure"></i>
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-gov-azure"></i>
 
 
 
-                Kurva Deret Waktu 18 Hari Operasional Posko (2024 - 2026)
+                Komparasi Volume Harian 18 Hari Operasional Posko (18 Des 2026 &ndash; 4 Jan 2027)
 
 
 
@@ -1538,7 +1554,7 @@
 
 
 
-              <p class="text-[11px] text-gov-muted mt-0.5">Komparasi Realisasi 2024, Realisasi 2025 (Baseline), dan Proyeksi Damped Holt-Winters 2026</p>
+              <p class="text-[11px] text-gov-muted dark:text-slate-400 mt-0.5">Perbandingan Realisasi 2024, Realisasi 2025 (Baseline), dan Proyeksi Damped Holt-Winters 2026 (&phi;=0.85)</p>
 
 
 
@@ -1546,15 +1562,59 @@
 
 
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
 
 
 
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              <!-- Toggle Jenis Grafik: Batang vs Garis -->
 
 
 
-                Model: Damped HW (&phi;=0.85)
+              <div class="inline-flex p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+
+
+
+                <button type="button" id="btn-chart-bar" class="px-2.5 py-1 text-[11px] font-bold rounded-md bg-gov-navy text-white shadow-2xs transition-all flex items-center gap-1 cursor-pointer">
+
+
+
+                  <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+
+
+
+                  <span>Batang</span>
+
+
+
+                </button>
+
+
+
+                <button type="button" id="btn-chart-line" class="px-2.5 py-1 text-[11px] font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-1 cursor-pointer">
+
+
+
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+
+
+
+                  <span>Garis</span>
+
+
+
+                </button>
+
+
+
+              </div>
+
+
+
+              <span class="px-2 py-1 rounded text-[10px] font-bold bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800">
+
+
+
+                Damped HW (&phi;=0.85)
 
 
 
@@ -5166,11 +5226,11 @@
 
 
 
-  <script src="./assets/js/executive.js?v=20261112_1445"></script>
+  <script src="./assets/js/executive.js?v=20261202_0020"></script>
 
 
 
-  <script src="./assets/js/harian.js?v=20261112_1100"></script>
+  <script src="./assets/js/harian.js?v=20261202_0025"></script>
 
 
 
@@ -5186,11 +5246,11 @@
 
 
 
-  <script src="./assets/js/metodologi.js?v=20261112_1100"></script>
+  <script src="./assets/js/metodologi.js?v=20261202_0020"></script>
 
 
 
-  <script src="./assets/js/app.js?v=20261112_1445"></script>
+  <script src="./assets/js/app.js?v=20261202_0020"></script>
 
 
 
