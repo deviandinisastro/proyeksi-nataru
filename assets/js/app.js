@@ -485,7 +485,7 @@ async function loadApplicationData() {
 
       fetch('./data/nataru_data.json?v=20261112_1445'),
 
-      fetch('./data/spatial_nodes.json?v=20261112_1410')
+      fetch('./data/spatial_nodes.json?v=20261202_1455')
 
     ]);
 
