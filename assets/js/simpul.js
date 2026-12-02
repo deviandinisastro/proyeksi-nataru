@@ -18,11 +18,11 @@ let simpulState = {
 };
 
 const SIMPUL_MODA_LIST = [
-  { key: 'Angkutan Udara', label: '✈️ Angkutan Udara (257 Bandara)', color: '#0284C7', count: 257, unit: 'Bandara' },
-  { key: 'Angkutan Jalan', label: '🚌 Angkutan Jalan (215 Terminal)', color: '#16A34A', count: 215, unit: 'Terminal Bus' },
-  { key: 'Angkutan Laut', label: '🚢 Angkutan Laut (267 Pelabuhan)', color: '#1E40AF', count: 267, unit: 'Pelabuhan Laut' },
-  { key: 'Kereta Api', label: '🚆 Kereta Api (197 Stasiun Antarkota)', color: '#EA580C', count: 197, unit: 'Stasiun KA' },
-  { key: 'Angkutan SDP', label: '⛴️ Angkutan SDP (276 Lintas/Pelabuhan)', color: '#9333EA', count: 276, unit: 'Penyeberangan SDP' }
+  { key: 'Angkutan Udara', label: '✈️ Angkutan Udara (257 Bandara)', color: '#7BB4F5', peakColor: '#1A56A8', count: 257, unit: 'Bandara' },
+  { key: 'Angkutan Jalan', label: '🚌 Angkutan Jalan (215 Terminal)', color: '#8ED4C0', peakColor: '#48A389', count: 215, unit: 'Terminal Bus' },
+  { key: 'Angkutan Laut', label: '🚢 Angkutan Laut (267 Pelabuhan)', color: '#9CC2EB', peakColor: '#3B6FA6', count: 267, unit: 'Pelabuhan Laut' },
+  { key: 'Kereta Api', label: '🚆 Kereta Api (197 Stasiun Antarkota)', color: '#84BAF7', peakColor: '#388AEB', count: 197, unit: 'Stasiun KA' },
+  { key: 'Angkutan SDP', label: '⛴️ Angkutan SDP (276 Lintas/Pelabuhan)', color: '#88CFE3', peakColor: '#3B9BB8', count: 276, unit: 'Penyeberangan SDP' }
 ];
 
 function renderSimpulModule() {
@@ -132,20 +132,26 @@ function renderSimpulChart() {
   const shares = reversedList.map(item => item.porsi_share_pct);
   const r25 = reversedList.map(item => item.realisasi_2025);
 
+  const isDark = document.documentElement.classList.contains('dark');
+  // Peringkat #1 ada di elemen terakhir array (karena reversedList dibalik untuk horizontal bar)
+  const barColors = reversedList.map((_, idx) =>
+    idx === reversedList.length - 1 ? (modaInfo.peakColor || modaInfo.color) : modaInfo.color
+  );
+
   const trace = {
     type: 'bar',
     orientation: 'h',
     x: xValues,
     y: yNames,
     marker: {
-      color: modaInfo.color,
-      opacity: 0.9,
-      line: { color: modaInfo.color, width: 1 }
+      color: barColors,
+      line: { width: 0 }
     },
     hoverinfo: 'text',
-    text: xValues.map(v => formatNumber(v) + ' orang'),
-    textposition: 'auto',
-    textfont: { family: 'Plus Jakarta Sans', size: 10, color: '#FFFFFF' },
+    text: xValues.map(v => formatNumber(v) + ' org'),
+    textposition: 'outside',
+    cliponaxis: false,
+    textfont: { family: 'Plus Jakarta Sans', size: 10.5, color: isDark ? '#CBD5E1' : '#475569' },
     customdata: reversedList.map(item => ({
       share: item.porsi_share_pct,
       v25: item.realisasi_2025,
@@ -159,31 +165,33 @@ function renderSimpulChart() {
       'Pangsa Moda: %{customdata.share}%<extra></extra>'
   };
 
-  const isDark = document.documentElement.classList.contains('dark');
+  const maxX = Math.max(...xValues, 1);
 
   const layout = {
-    bargap: 0.28, // Batang tegas dan proporsional
-    margin: { t: 20, b: 45, l: 270, r: 25 }, // Memberi ruang horizontal lebih panjang ke kanan
-    height: 420, // Tinggi proporsional agar 10 batang nyaman dilihat
+    bargap: 0.34, // Batang lembut, lega, dan proporsional
+    barcornerradius: 6, // Ujung kanan batang membulat lembut
+    margin: { t: 18, b: 45, l: 255, r: 28 }, // Penuh & proporsional tanpa ruang kosong berlebih di kanan
+    height: 430,
     paper_bgcolor: 'transparent',
     plot_bgcolor: 'transparent',
     xaxis: {
+      range: [0, maxX * 1.11],
       tickformat: ',.0f',
-      gridcolor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#F1F5F9',
-      linecolor: isDark ? '#334155' : '#E2E8F0',
+      gridcolor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#F1F5F9',
+      linecolor: 'transparent',
       zeroline: true,
-      zerolinecolor: isDark ? '#334155' : '#E2E8F0', // Garis batas vertikal lembut institusional (bukan hitam pekat)
-      zerolinewidth: 1.5,
-      tickfont: { family: 'Plus Jakarta Sans', size: 10, color: isDark ? '#CBD5E1' : '#64748B' },
-      title: { text: 'Volume Penumpang (orang)', font: { size: 11, family: 'Plus Jakarta Sans', color: isDark ? '#CBD5E1' : '#64748B' } }
+      zerolinecolor: isDark ? '#334155' : '#E2E8F0',
+      zerolinewidth: 1.2,
+      tickfont: { family: 'Plus Jakarta Sans', size: 10, color: isDark ? '#94A3B8' : '#94A3B8' },
+      title: { text: 'Volume Penumpang (orang)', font: { size: 10.5, family: 'Plus Jakarta Sans', color: isDark ? '#94A3B8' : '#64748B' } }
     },
     yaxis: {
-      ticksuffix: '   ', // Jarak spasi breathing room sebelum garis vertikal
+      ticksuffix: '   ',
       ticks: 'outside',
-      ticklen: 12, // Jarak fisik standoff 12px
-      tickcolor: 'transparent', // Tanpa garis tick yang mengganggu
-      showline: false, // Menghilangkan garis vertikal hitam kasar y-axis
-      tickfont: { family: 'Plus Jakarta Sans', size: 11, color: isDark ? '#F8FAFC' : '#0F172A', weight: 600 }
+      ticklen: 10,
+      tickcolor: 'transparent',
+      showline: false,
+      tickfont: { family: 'Plus Jakarta Sans', size: 11, color: isDark ? '#E2E8F0' : '#334155', weight: 600 }
     },
     hoverlabel: {
       bgcolor: isDark ? '#1E293B' : '#FFFFFF',

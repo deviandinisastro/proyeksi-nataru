@@ -112,17 +112,17 @@ function renderTitikKritisKPIs(tolData, asdpData) {
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Lintas Selat Sunda</span>
-          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
             Merak - Bakauheni
           </span>
         </div>
-        <div class="text-2xl font-extrabold text-purple-900 dark:text-purple-300 num-tabular mb-1">
+        <div class="text-2xl font-extrabold text-gov-navy dark:text-sky-300 num-tabular mb-1">
           ${formatNumber(merak.proyeksi_total_2026 || 0)}
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-2">
-          <span class="text-blue-700 dark:text-sky-400 font-bold">${formatNumber(merak.proyeksi_mobil_r4 || 0)} R4</span>
+          <span class="text-blue-800 dark:text-sky-300 font-bold">${formatNumber(merak.proyeksi_mobil_r4 || 0)} R4</span>
           <span class="text-slate-300 dark:text-slate-600">|</span>
-          <span class="text-amber-700 dark:text-amber-400 font-bold">${formatNumber(merak.proyeksi_motor_r2 || 0)} R2</span>
+          <span class="text-sky-600 dark:text-sky-400 font-bold">${formatNumber(merak.proyeksi_motor_r2 || 0)} R2</span>
         </div>
       </div>
       <p class="text-[11px] text-gov-muted dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-2 leading-tight">
@@ -135,17 +135,17 @@ function renderTitikKritisKPIs(tolData, asdpData) {
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-[11px] font-bold text-gov-muted dark:text-slate-400 uppercase tracking-wider">Lintas Selat Bali</span>
-          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
             Ketapang - Gilimanuk
           </span>
         </div>
-        <div class="text-2xl font-extrabold text-purple-900 dark:text-purple-300 num-tabular mb-1">
+        <div class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 num-tabular mb-1">
           ${formatNumber(ketapang.proyeksi_total_2026 || 0)}
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-2">
-          <span class="text-blue-700 dark:text-sky-400 font-bold">${formatNumber(ketapang.proyeksi_mobil_r4 || 0)} R4</span>
+          <span class="text-blue-800 dark:text-sky-300 font-bold">${formatNumber(ketapang.proyeksi_mobil_r4 || 0)} R4</span>
           <span class="text-slate-300 dark:text-slate-600">|</span>
-          <span class="text-amber-700 dark:text-amber-400 font-bold">${formatNumber(ketapang.proyeksi_motor_r2 || 0)} R2</span>
+          <span class="text-sky-600 dark:text-sky-400 font-bold">${formatNumber(ketapang.proyeksi_motor_r2 || 0)} R2</span>
         </div>
       </div>
       <p class="text-[11px] text-gov-muted dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-2 leading-tight">
@@ -209,14 +209,16 @@ function renderTolChart(tolData) {
       subtitle = 'Koridor Jagorawi / Puncak';
     }
 
+    const titleCol = isDark ? '#F8FAFC' : '#0F172A';
+    const subCol = isDark ? '#94A3B8' : '#64748B';
     return [
-      `<span style="font-size:12px;font-weight:800;color:#FFFFFF;">${cleanGate}</span><br>`,
-      `<span style="font-size:10px;color:#94A3B8;">${subtitle}</span><br>`,
+      `<span style="font-size:12px;font-weight:800;color:${titleCol};">${cleanGate}</span><br>`,
+      `<span style="font-size:10px;color:${subCol};">${subtitle}</span><br>`,
       `<br>`,
-      `<span style="color:#38BDF8;font-size:12px;">●</span>  Keluar (Arus Mudik) :  <b>${formatNumber(k)}</b> unit<br>`,
-      `<span style="color:#60A5FA;font-size:12px;">●</span>  Masuk (Arus Balik) :  <b>${formatNumber(m)}</b> unit<br>`,
+      `<span style="color:#7FB3F5;font-size:12px;">●</span>  Keluar (Arus Mudik) :  <b>${formatNumber(k)}</b> unit<br>`,
+      `<span style="color:#1A56A8;font-size:12px;">●</span>  Masuk (Arus Balik) :  <b>${formatNumber(m)}</b> unit<br>`,
       `<br>`,
-      `<span style="font-size:11px;font-weight:700;color:#F8FAFC;">Total Arus Gerbang :  ${formatNumber(tot)} unit</span>`
+      `<span style="font-size:11px;font-weight:700;color:${titleCol};">Total Arus Gerbang :  ${formatNumber(tot)} unit</span>`
     ].join('');
   });
 
@@ -226,8 +228,8 @@ function renderTolChart(tolData) {
     name: 'Proyeksi Keluar Jakarta (Arus Mudik)',
     type: 'bar',
     marker: {
-      color: '#0284C7',
-      line: { color: '#0369A1', width: 1 }
+      color: isDark ? '#7FB3F5' : '#8BBBF7',
+      line: { width: 0 }
     },
     hovertext: combinedTolHoverTexts,
     hovertemplate: '%{hovertext}<extra></extra>'
@@ -239,50 +241,60 @@ function renderTolChart(tolData) {
     name: 'Proyeksi Masuk Jakarta (Arus Balik)',
     type: 'bar',
     marker: {
-      color: '#003882',
-      line: { color: '#002554', width: 1 }
+      color: isDark ? '#388AEB' : '#1A56A8',
+      line: { width: 0 }
     },
     hovertext: combinedTolHoverTexts,
     hovertemplate: '%{hovertext}<extra></extra>'
   };
 
+  const maxTol = Math.max(...keluarValues, ...masukValues, 1);
+  const tolYMax = Math.ceil((maxTol * 1.12) / 200000) * 200000; // Sweet spot: 1,23 jt -> 1.400.000 (penuh ~88% tapi tetap lega)
+
   const layout = {
     barmode: 'group',
-    bargap: 0.35,
+    bargap: 0.36,
     bargroupgap: 0.14,
-    height: 380,
-    margin: { l: 95, r: 25, t: 35, b: 65 },
+    barcornerradius: 6,
+    height: 385,
+    margin: { l: 92, r: 24, t: 46, b: 62 },
     plot_bgcolor: 'transparent',
     paper_bgcolor: 'transparent',
     font: {
       family: 'Plus Jakarta Sans, sans-serif',
       size: 11,
-      color: isDark ? '#94A3B8' : '#475569'
+      color: isDark ? '#94A3B8' : '#64748B'
     },
     hoverlabel: {
-      bgcolor: '#0F172A',
-      bordercolor: '#334155',
+      bgcolor: isDark ? '#1E293B' : '#FFFFFF',
+      bordercolor: isDark ? '#334155' : '#E2E8F0',
       align: 'left',
-      font: { family: 'Plus Jakarta Sans, sans-serif', size: 11, color: '#FFFFFF' }
+      font: { family: 'Plus Jakarta Sans, sans-serif', size: 11, color: isDark ? '#F8FAFC' : '#0F172A' }
     },
     legend: {
       orientation: 'h',
       x: 0.5,
       xanchor: 'center',
-      y: 1.15,
-      font: { size: 11 }
+      y: 1.14,
+      font: { size: 11, color: isDark ? '#E2E8F0' : '#334155' }
     },
     xaxis: {
       showgrid: false,
-      tickfont: { size: 11, color: isDark ? '#E2E8F0' : '#1E293B' }
+      linecolor: isDark ? '#334155' : '#E2E8F0',
+      tickfont: { size: 11, color: isDark ? '#E2E8F0' : '#334155' }
     },
     yaxis: {
+      range: [0, tolYMax],
+      dtick: 200000,
       title: {
         text: 'Volume Kendaraan (Unit)',
-        standoff: 18
+        standoff: 18,
+        font: { size: 10.5, color: isDark ? '#94A3B8' : '#64748B' }
       },
       automargin: true,
-      gridcolor: isDark ? '#334155' : '#E2E8F0',
+      linecolor: 'transparent',
+      gridcolor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#F1F5F9',
+      tickfont: { size: 10, color: '#94A3B8' },
       tickformat: ',.0f'
     }
   };
@@ -383,24 +395,27 @@ function renderAsdpChart(asdpData) {
       subtitle = 'Pelabuhan Kontinjensi Truk';
     }
 
+    const titleCol = isDark ? '#F8FAFC' : '#0F172A';
+    const subCol = isDark ? '#94A3B8' : '#64748B';
     return [
-      `<span style="font-size:12px;font-weight:800;color:#FFFFFF;">${cleanTitle}</span><br>`,
-      `<span style="font-size:10px;color:#94A3B8;">${subtitle}</span><br>`,
+      `<span style="font-size:12px;font-weight:800;color:${titleCol};">${cleanTitle}</span><br>`,
+      `<span style="font-size:10px;color:${subCol};">${subtitle}</span><br>`,
       `<br>`,
-      `<span style="color:#38BDF8;font-size:12px;">●</span>  Mobil Pribadi (R4) :  <b>${formatNumber(d.proyeksi_mobil_r4)}</b> unit  <span style="color:#94A3B8;">(${pMobil}%)</span><br>`,
-      `<span style="color:#FBBF24;font-size:12px;">●</span>  Sepeda Motor (R2) :  <b>${formatNumber(d.proyeksi_motor_r2)}</b> unit  <span style="color:#94A3B8;">(${pMotor}%)</span><br>`,
-      `<span style="color:#C084FC;font-size:12px;">●</span>  Truk Logistik (S3+) :  <b>${formatNumber(d.proyeksi_truk_sumbu3)}</b> unit  <span style="color:#94A3B8;">(${pTruk}%)</span><br>`,
+      `<span style="color:#1A56A8;font-size:12px;">●</span>  Mobil Pribadi (R4) :  <b>${formatNumber(d.proyeksi_mobil_r4)}</b> unit  <span style="color:${subCol};">(${pMobil}%)</span><br>`,
+      `<span style="color:#6DA9F5;font-size:12px;">●</span>  Sepeda Motor (R2) :  <b>${formatNumber(d.proyeksi_motor_r2)}</b> unit  <span style="color:${subCol};">(${pMotor}%)</span><br>`,
+      `<span style="color:#52B2AD;font-size:12px;">●</span>  Truk Logistik (S3+) :  <b>${formatNumber(d.proyeksi_truk_sumbu3)}</b> unit  <span style="color:${subCol};">(${pTruk}%)</span><br>`,
       `<br>`,
-      `<span style="font-size:11px;font-weight:700;color:#F8FAFC;">Total Proyeksi :  ${formatNumber(total)} unit</span>`
+      `<span style="font-size:11px;font-weight:700;color:${titleCol};">Total Proyeksi :  ${formatNumber(total)} unit</span>`
     ].join('');
   });
 
+  // Palet Analogous Sejuk INA Digital (Tanpa tabrakan biru-kuning-ungu!)
   const traceR4 = {
     x: names,
     y: mobil,
     name: 'Mobil Pribadi (Roda 4)',
     type: 'bar',
-    marker: { color: '#0284C7' },
+    marker: { color: isDark ? '#388AEB' : '#1A56A8', line: { width: 0 } },
     hovertext: combinedAsdpHoverTexts,
     hovertemplate: '%{hovertext}<extra></extra>',
     cliponaxis: false
@@ -411,7 +426,7 @@ function renderAsdpChart(asdpData) {
     y: motor,
     name: 'Sepeda Motor (Roda 2)',
     type: 'bar',
-    marker: { color: '#F59E0B' },
+    marker: { color: isDark ? '#8BBBF7' : '#6DA9F5', line: { width: 0 } },
     hovertext: combinedAsdpHoverTexts,
     hovertemplate: '%{hovertext}<extra></extra>',
     cliponaxis: false
@@ -422,7 +437,7 @@ function renderAsdpChart(asdpData) {
     y: truk,
     name: 'Truk Logistik (Sumbu 3+)',
     type: 'bar',
-    marker: { color: '#7C3AED' },
+    marker: { color: isDark ? '#6BC5C0' : '#52B2AD', line: { width: 0 } },
     hovertext: combinedAsdpHoverTexts,
     hovertemplate: '%{hovertext}<extra></extra>',
     cliponaxis: false
@@ -432,60 +447,65 @@ function renderAsdpChart(asdpData) {
   traceR4.text = mobil.map(v => v > 0 ? formatNumber(v) : '');
   traceR4.textposition = 'outside';
   traceR4.cliponaxis = false;
-  traceR4.textfont = { family: 'Plus Jakarta Sans', size: 10, color: isDark ? '#CBD5E1' : '#475569' };
+  traceR4.textfont = { family: 'Plus Jakarta Sans', size: 10, color: isDark ? '#CBD5E1' : '#64748B' };
 
   traceR2.text = motor.map(v => v > 0 ? formatNumber(v) : '');
   traceR2.textposition = 'outside';
   traceR2.cliponaxis = false;
-  traceR2.textfont = { family: 'Plus Jakarta Sans', size: 10, color: isDark ? '#CBD5E1' : '#475569' };
+  traceR2.textfont = { family: 'Plus Jakarta Sans', size: 10, color: isDark ? '#CBD5E1' : '#64748B' };
 
   traceTruk.text = truk.map(v => v > 0 ? formatNumber(v) : '');
   traceTruk.textposition = 'outside';
   traceTruk.cliponaxis = false;
-  traceTruk.textfont = { family: 'Plus Jakarta Sans', size: 10, color: isDark ? '#CBD5E1' : '#475569' };
+  traceTruk.textfont = { family: 'Plus Jakarta Sans', size: 10, color: isDark ? '#CBD5E1' : '#64748B' };
 
-  // Grouped Bar Chart: 3 Batang Terpisah Berdampingan (Mobil R4, Motor R2, Truk)
+  // Grouped Bar Chart proporsional & penuh (~87%) dengan ruang bernapas pas di bawah Legend
   const layout = {
     barmode: 'group',
     bargap: 0.36,
     bargroupgap: 0.14,
-    height: 410,
-    margin: { l: 85, r: 25, t: 45, b: 45 },
+    barcornerradius: 6,
+    height: 395,
+    margin: { l: 85, r: 24, t: 48, b: 46 },
     plot_bgcolor: 'transparent',
     paper_bgcolor: 'transparent',
     font: {
       family: 'Plus Jakarta Sans, sans-serif',
       size: 11,
-      color: isDark ? '#94A3B8' : '#475569'
+      color: isDark ? '#94A3B8' : '#64748B'
     },
     hoverlabel: {
-      bgcolor: '#0F172A',
-      bordercolor: '#334155',
+      bgcolor: isDark ? '#1E293B' : '#FFFFFF',
+      bordercolor: isDark ? '#334155' : '#E2E8F0',
       align: 'left',
-      font: { family: 'Plus Jakarta Sans, sans-serif', size: 11, color: '#FFFFFF' }
+      font: { family: 'Plus Jakarta Sans, sans-serif', size: 11, color: isDark ? '#F8FAFC' : '#0F172A' }
     },
     legend: {
       orientation: 'h',
       x: 0.5,
       xanchor: 'center',
-      y: 1.15,
-      font: { size: 11 }
+      y: 1.14,
+      font: { size: 11, color: isDark ? '#E2E8F0' : '#334155' }
     },
     xaxis: {
       showgrid: false,
-      tickfont: { size: 11, color: isDark ? '#E2E8F0' : '#1E293B', weight: 'bold' }
+      linecolor: isDark ? '#334155' : '#E2E8F0',
+      tickfont: { size: 11, color: isDark ? '#E2E8F0' : '#334155', weight: '600' }
     },
     yaxis: {
       title: {
         text: 'Volume Kendaraan (Unit)',
-        standoff: 16
+        standoff: 16,
+        font: { size: 10.5, color: isDark ? '#94A3B8' : '#64748B' }
       },
-      range: [0, 425000],
+      range: [0, 460000],
       tickmode: 'array',
       tickvals: [0, 100000, 200000, 300000, 400000],
       ticktext: ['0', '100,000', '200,000', '300,000', '400,000'],
       automargin: true,
-      gridcolor: isDark ? '#334155' : '#E2E8F0'
+      linecolor: 'transparent',
+      tickfont: { size: 10, color: '#94A3B8' },
+      gridcolor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#F1F5F9'
     }
   };
 
@@ -511,11 +531,11 @@ function renderAsdpTable(asdpData) {
     },
     'ketapang': {
       label: 'Didominasi Wisatawan Mobil (45%) & Motor (35%)',
-      badge: 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+      badge: 'bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800'
     },
     'ciwandan': {
       label: 'Khusus Pengalihan Truk Logistik (85%)',
-      badge: 'bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800'
+      badge: 'bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800'
     }
   };
 
@@ -534,16 +554,16 @@ function renderAsdpTable(asdpData) {
         <td class="py-2.5 px-3 text-right font-medium text-slate-600 dark:text-slate-300 num-tabular">
           ${formatNumber(row.realisasi_total_2025)}
         </td>
-        <td class="py-2.5 px-3 text-right font-extrabold text-purple-900 dark:text-purple-300 num-tabular">
+        <td class="py-2.5 px-3 text-right font-extrabold text-gov-navy dark:text-sky-300 num-tabular">
           ${formatNumber(row.proyeksi_total_2026)}
         </td>
-        <td class="py-2.5 px-3 text-right text-amber-700 dark:text-amber-400 font-semibold num-tabular">
+        <td class="py-2.5 px-3 text-right text-sky-600 dark:text-sky-400 font-semibold num-tabular">
           ${formatNumber(row.proyeksi_motor_r2)}
         </td>
-        <td class="py-2.5 px-3 text-right text-blue-700 dark:text-sky-400 font-bold num-tabular">
+        <td class="py-2.5 px-3 text-right text-blue-800 dark:text-blue-300 font-bold num-tabular">
           ${formatNumber(row.proyeksi_mobil_r4)}
         </td>
-        <td class="py-2.5 px-3 text-right text-purple-700 dark:text-purple-400 font-semibold num-tabular">
+        <td class="py-2.5 px-3 text-right text-teal-600 dark:text-teal-400 font-semibold num-tabular">
           ${formatNumber(row.proyeksi_truk_sumbu3)}
         </td>
         <td class="py-2.5 px-3 text-[11px]">

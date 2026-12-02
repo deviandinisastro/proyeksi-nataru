@@ -63,6 +63,79 @@ function renderHarianModule() {
 /**
  * Setup Event Listeners untuk Toggle Metrik, Dropdown Moda, Toggle Batang/Garis & Ekspor CSV
  */
+const PUBLIC_TRANSIT_5_MODES = [
+  'Angkutan Udara',
+  'Kereta Api',
+  'Angkutan SDP',
+  'Angkutan Jalan',
+  'Angkutan Laut'
+];
+
+const ROAD_NETWORK_2_MODES = [
+  'Jalan Tol',
+  'Jalan Arteri'
+];
+
+/**
+ * Hitung agregat harian dinamis (18 hari) untuk gabungan beberapa moda tertentu
+ */
+function buildCompositeDailyRecords(saranaDataObj, modeKeys) {
+  const validLists = modeKeys.map(k => saranaDataObj[k]).filter(arr => Array.isArray(arr) && arr.length > 0);
+  if (validLists.length === 0) return [];
+  const base = validLists[0];
+  return base.map((row, idx) => {
+    let v24 = 0, v25 = 0, v26 = 0;
+    validLists.forEach(list => {
+      const r = list[idx];
+      if (r) {
+        v24 += (r.vol_2024 || 0);
+        v25 += (r.vol_2025 || 0);
+        v26 += (r.vol_2026 || 0);
+      }
+    });
+    return {
+      hari_posko: row.hari_posko,
+      hari_pekan: row.hari_pekan,
+      vol_2024: v24,
+      vol_2025: v25,
+      vol_2026: v26
+    };
+  });
+}
+
+function getActiveHarianRecords(data) {
+  if (!data) return [];
+  if (harianState.metric === 'penumpang') {
+    return (data.harian_penumpang && data.harian_penumpang.data[harianState.mode]) || [];
+  }
+  const saranaObj = (data.harian_sarana && data.harian_sarana.data) || {};
+  if (harianState.mode === 'TOTAL_ARMADA_5MODA') {
+    return buildCompositeDailyRecords(saranaObj, PUBLIC_TRANSIT_5_MODES);
+  }
+  if (harianState.mode === 'TOTAL_JARINGAN_JALAN') {
+    return buildCompositeDailyRecords(saranaObj, ROAD_NETWORK_2_MODES);
+  }
+  return saranaObj[harianState.mode] || [];
+}
+
+function getActiveHarianLabel() {
+  if (harianState.mode === 'TOTAL_ARMADA_5MODA') return 'Total Armada Angkutan Umum (5 Moda)';
+  if (harianState.mode === 'TOTAL_JARINGAN_JALAN') return 'Total Jaringan Jalan (Tol & Arteri)';
+  return harianState.mode;
+}
+
+function getActiveHarianUnit() {
+  if (harianState.metric === 'penumpang') return { short: 'orang', long: 'orang' };
+  if (
+    harianState.mode === 'TOTAL_JARINGAN_JALAN' ||
+    harianState.mode === 'Jalan Tol' ||
+    harianState.mode === 'Jalan Arteri'
+  ) {
+    return { short: 'kendaraan', long: 'kendaraan' };
+  }
+  return { short: 'armada', long: 'armada' };
+}
+
 function setupHarianControls() {
   const btnPenumpang = document.getElementById('btn-metric-penumpang');
   const btnSarana = document.getElementById('btn-metric-sarana');
@@ -84,7 +157,8 @@ function setupHarianControls() {
     btnSarana.addEventListener('click', () => {
       if (harianState.metric === 'sarana') return;
       harianState.metric = 'sarana';
-      harianState.mode = 'TOTAL SELURUH MODA';
+      // Default Apple-to-Apple: Total Armada 5 Moda Angkutan Umum (421.470 armada)
+      harianState.mode = 'TOTAL_ARMADA_5MODA';
       updateMetricButtons();
       populateModeDropdown();
       updateHarianView();
@@ -160,28 +234,49 @@ function updateChartTypeButtons() {
 }
 
 /**
- * Isi Dropdown Pilihan Moda Sesuai Metrik Aktif
+ * Isi Dropdown Pilihan Moda Sesuai Metrik Aktif (Ringkas, Rapi, & Terkelompok Bersih)
  */
 function populateModeDropdown() {
   const data = window.DSS_STATE.data;
   const select = document.getElementById('select-harian-moda');
   if (!select || !data) return;
 
-  const dataset = harianState.metric === 'penumpang' ? data.harian_penumpang : data.harian_sarana;
-  const availableModes = Object.keys(dataset.data);
+  if (harianState.metric === 'penumpang') {
+    const labelMap = {
+      'TOTAL SELURUH MODA': 'Semua Moda (5 Moda)',
+      'Angkutan Udara': 'Angkutan Udara',
+      'Kereta Api': 'Kereta Api',
+      'Angkutan SDP': 'Penyeberangan (ASDP)',
+      'Angkutan Jalan': 'Angkutan Jalan',
+      'Angkutan Laut': 'Angkutan Laut'
+    };
+    const order = ['TOTAL SELURUH MODA', 'Angkutan Udara', 'Kereta Api', 'Angkutan SDP', 'Angkutan Jalan', 'Angkutan Laut'];
+    const available = Object.keys(data.harian_penumpang.data);
+    const ordered = order.filter(k => available.includes(k)).concat(available.filter(k => !order.includes(k)));
 
-  // Pastikan TOTAL SELURUH MODA di urutan pertama
-  const sortedModes = availableModes.sort((a, b) => {
-    if (a.includes('TOTAL')) return -1;
-    if (b.includes('TOTAL')) return 1;
-    return a.localeCompare(b);
-  });
-
-  select.innerHTML = sortedModes.map(m => `
-    <option value="${m}" ${m === harianState.mode ? 'selected' : ''}>
-      ${m === 'TOTAL SELURUH MODA' ? '📊 TOTAL SELURUH MODA (Agregat)' : m}
-    </option>
-  `).join('');
+    select.innerHTML = ordered.map(m => `
+      <option value="${m}" ${m === harianState.mode ? 'selected' : ''}>
+        ${labelMap[m] || m}
+      </option>
+    `).join('');
+  } else {
+    // Metrik Sarana / Kendaraan: 2 grup pendek & bersih (Angkutan Umum vs Jaringan Jalan)
+    select.innerHTML = `
+      <optgroup label="Angkutan Umum (Armada)">
+        <option value="TOTAL_ARMADA_5MODA" ${harianState.mode === 'TOTAL_ARMADA_5MODA' ? 'selected' : ''}>Semua Moda (5 Moda)</option>
+        <option value="Angkutan Udara" ${harianState.mode === 'Angkutan Udara' ? 'selected' : ''}>Angkutan Udara</option>
+        <option value="Kereta Api" ${harianState.mode === 'Kereta Api' ? 'selected' : ''}>Kereta Api</option>
+        <option value="Angkutan SDP" ${harianState.mode === 'Angkutan SDP' ? 'selected' : ''}>Penyeberangan (ASDP)</option>
+        <option value="Angkutan Jalan" ${harianState.mode === 'Angkutan Jalan' ? 'selected' : ''}>Angkutan Jalan</option>
+        <option value="Angkutan Laut" ${harianState.mode === 'Angkutan Laut' ? 'selected' : ''}>Angkutan Laut</option>
+      </optgroup>
+      <optgroup label="Jaringan Jalan (Kendaraan)">
+        <option value="TOTAL_JARINGAN_JALAN" ${harianState.mode === 'TOTAL_JARINGAN_JALAN' ? 'selected' : ''}>Semua Jalan (Tol &amp; Arteri)</option>
+        <option value="Jalan Tol" ${harianState.mode === 'Jalan Tol' ? 'selected' : ''}>Jalan Tol</option>
+        <option value="Jalan Arteri" ${harianState.mode === 'Jalan Arteri' ? 'selected' : ''}>Jalan Arteri</option>
+      </optgroup>
+    `;
+  }
 }
 
 /**
@@ -191,8 +286,7 @@ function updateHarianView() {
   const data = window.DSS_STATE.data;
   if (!data) return;
 
-  const dataset = harianState.metric === 'penumpang' ? data.harian_penumpang : data.harian_sarana;
-  const records = dataset.data[harianState.mode] || [];
+  const records = getActiveHarianRecords(data);
 
   renderHarianKPICards(records);
   renderHarianPlotlyChart(records);
@@ -211,7 +305,7 @@ function renderHarianKPICards(records) {
   const container = document.getElementById('harian-kpi-cards');
   if (!container || !records || records.length === 0) return;
 
-  const unitShort = harianState.metric === 'penumpang' ? 'orang' : 'unit';
+  const unitShort = getActiveHarianUnit().short;
   const tot2024 = records.reduce((s, r) => s + (r.vol_2024 || 0), 0);
   const tot2025 = records.reduce((s, r) => s + (r.vol_2025 || 0), 0);
   const tot2026 = records.reduce((s, r) => s + (r.vol_2026 || 0), 0);
@@ -264,7 +358,7 @@ function renderHarianKPICards(records) {
     </div>
 
     <!-- KPI 3: Proyeksi 2026/2027 -->
-    <div class="kpi-card p-4 rounded-xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-800/50 shadow-xs flex flex-col justify-between">
+    <div class="kpi-card p-4 rounded-xl bg-gov-azure_light/70 dark:bg-blue-950/25 border border-gov-azure/30 dark:border-blue-800/50 shadow-xs flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <span class="text-[11px] font-bold text-gov-navy dark:text-sky-300 uppercase tracking-wider">Proyeksi 2026/2027</span>
@@ -272,12 +366,12 @@ function renderHarianKPICards(records) {
             ${formatPercent(yoyPct)} YoY
           </span>
         </div>
-        <div class="text-xl font-extrabold text-blue-700 dark:text-sky-400 num-tabular">
+        <div class="text-xl font-extrabold text-gov-navy dark:text-sky-300 num-tabular">
           ${formatNumber(tot2026)}
-          <span class="text-[11px] font-normal text-blue-500/80 dark:text-sky-300/70">${unitShort}</span>
+          <span class="text-[11px] font-normal text-gov-muted dark:text-sky-300/70">${unitShort}</span>
         </div>
       </div>
-      <div class="pt-2 mt-2 border-t border-blue-200/50 dark:border-blue-800/40 text-[11px] text-slate-600 dark:text-slate-300 flex justify-between">
+      <div class="pt-2 mt-2 border-t border-gov-azure/20 dark:border-blue-800/40 text-[11px] text-slate-600 dark:text-slate-300 flex justify-between">
         <span>Rerata harian:</span>
         <span class="font-bold text-gov-navy dark:text-sky-300 num-tabular">${formatNumber(mean2026)}/hari</span>
       </div>
@@ -342,13 +436,13 @@ function renderHarianPlotlyChart(records) {
   const idxNatal = records.findIndex(r => r.hari_posko === 'H');
   const idxTahunBaru = records.findIndex(r => r.hari_posko === 'H+7');
 
-  const unitLabel = harianState.metric === 'penumpang' ? 'orang' : 'unit';
+  const unitLabel = getActiveHarianUnit().long;
 
-  // Palet lembut, modern, & harmonis (nyaman di mata pada Light & Dark Mode)
-  const col2024 = isDark ? 'rgba(148, 163, 184, 0.55)' : '#CBD5E1';
-  const col2025 = isDark ? 'rgba(96, 165, 250, 0.72)'  : '#93C5FD';
-  const col2026 = isDark ? 'rgba(56, 189, 248, 0.92)'  : '#3B82F6';
-  const colPeak = isDark ? '#38BDF8'                   : '#1D4ED8';
+  // Palet lembut INA Digital Foundation (menyatu langsung dengan #003882 & #388AEB)
+  const col2024 = isDark ? 'rgba(148, 163, 184, 0.50)' : '#CBD5E1'; // Soft Mist Slate
+  const col2025 = isDark ? 'rgba(127, 179, 245, 0.72)' : '#8BBBF7'; // INA Soft Azure Tint
+  const col2026 = isDark ? 'rgba(56, 138, 235, 0.92)'  : '#388AEB'; // INA Digital Azure
+  const colPeak = isDark ? '#60A5FA'                   : '#003882'; // INA Digital Kemenhub Navy
 
   let traces = [];
   if (isBar) {
@@ -402,8 +496,8 @@ function renderHarianPlotlyChart(records) {
         name: 'Realisasi 2025 (Baseline)',
         type: 'scatter',
         mode: 'lines+markers',
-        line: { color: isDark ? '#60A5FA' : '#93C5FD', width: 2.6, shape: 'spline', smoothing: 1.25 },
-        marker: { size: 5.5, color: isDark ? '#60A5FA' : '#60A5FA' },
+        line: { color: isDark ? '#7FB3F5' : '#8BBBF7', width: 2.6, shape: 'spline', smoothing: 1.25 },
+        marker: { size: 5.5, color: isDark ? '#7FB3F5' : '#6DA7F2' },
         hovertemplate: '%{y:,.0f} ' + unitLabel + '<extra>Realisasi 2025</extra>'
       },
       {
@@ -414,11 +508,11 @@ function renderHarianPlotlyChart(records) {
         type: 'scatter',
         mode: 'lines+markers',
         fill: 'tozeroy',
-        fillcolor: isDark ? 'rgba(56, 189, 248, 0.10)' : 'rgba(59, 130, 246, 0.08)',
-        line: { color: isDark ? '#38BDF8' : '#2563EB', width: 3.2, shape: 'spline', smoothing: 1.25 },
+        fillcolor: isDark ? 'rgba(56, 138, 235, 0.12)' : 'rgba(56, 138, 235, 0.08)',
+        line: { color: isDark ? '#388AEB' : '#003882', width: 3.2, shape: 'spline', smoothing: 1.25 },
         marker: {
           size: v2026.map((_, i) => i === peakIdx ? 9 : 5.5),
-          color: v2026.map((_, i) => i === peakIdx ? '#F43F5E' : (isDark ? '#38BDF8' : '#2563EB')),
+          color: v2026.map((_, i) => i === peakIdx ? '#E11D48' : (isDark ? '#60A5FA' : '#388AEB')),
           line: { color: isDark ? '#0F172A' : '#FFFFFF', width: 1.5 }
         },
         hovertemplate: '<b>%{y:,.0f} ' + unitLabel + '</b> (%{customdata[1]} YoY)<extra>Proyeksi 2026</extra>'
@@ -426,41 +520,51 @@ function renderHarianPlotlyChart(records) {
     ];
   }
 
-  // Garis Rata-Rata Proyeksi 2026 yang lembut & halus
-  const shapes = [
-    {
-      type: 'line',
-      x0: 0,
-      x1: 1,
-      xref: 'paper',
-      y0: mean2026,
-      y1: mean2026,
-      line: { color: isDark ? 'rgba(148, 163, 184, 0.35)' : 'rgba(100, 116, 139, 0.35)', width: 1.2, dash: 'dot' }
-    }
-  ];
-
-  const annotations = [
-    // Label Puncak Minimalis & Halus (Tanpa kotak tajam atau panah kaku)
-    {
-      x: xLabels[peakIdx],
-      y: v2026[peakIdx],
-      text: `<span style="color:#F43F5E;">&#9679;</span> <b>Puncak (${records[peakIdx].hari_posko})</b>`,
-      showarrow: false,
-      yshift: 16,
-      font: { size: 10.5, color: isDark ? '#E2E8F0' : '#1E3A8A', family: 'Plus Jakarta Sans' }
+  // Trace garis rata-rata harian Proyeksi 2026 — masuk rapi ke Legend sehingga 100% tidak pernah menabrak batang/garis!
+  const traceMean = {
+    x: xLabels,
+    y: xLabels.map(() => mean2026),
+    name: `Rerata 2026 (${formatNumber(Math.round(mean2026))})`,
+    type: 'scatter',
+    mode: 'lines',
+    line: {
+      color: isDark ? 'rgba(148, 163, 184, 0.55)' : 'rgba(100, 116, 139, 0.45)',
+      width: 1.4,
+      dash: 'dot'
     },
-    // Label Rata-Rata Harian Halus di Kiri Atas Garis (tidak bertabrakan dengan batang kanan)
-    {
-      x: 0.005,
-      xref: 'paper',
-      xanchor: 'left',
-      y: mean2026,
-      text: `Rerata 2026: ${formatNumber(Math.round(mean2026))}`,
-      showarrow: false,
-      yshift: 10,
-      font: { size: 9.5, color: isDark ? '#94A3B8' : '#64748B', family: 'Plus Jakarta Sans' }
-    }
-  ];
+    hoverinfo: 'skip'
+  };
+  traces.push(traceMean);
+
+  const shapes = [];
+
+  const peakAnnotation = isBar
+    ? {
+        // Mode Batang: panah tipis halus menunjuk tepat ke puncak batang Proyeksi 2026 (sisi kanan grup)
+        x: xLabels[peakIdx],
+        y: v2026[peakIdx],
+        xshift: 12,
+        text: `<b>Puncak (${records[peakIdx].hari_posko})</b>`,
+        showarrow: true,
+        arrowhead: 2,
+        arrowsize: 0.7,
+        arrowwidth: 1.3,
+        arrowcolor: isDark ? '#60A5FA' : '#003882',
+        ax: 0,
+        ay: -24,
+        font: { size: 10.5, color: isDark ? '#E2E8F0' : '#003882', family: 'Plus Jakarta Sans' }
+      }
+    : {
+        // Mode Garis: teks bersih tanpa titik merah dobel (titik penanda sudah di atas kurva)
+        x: xLabels[peakIdx],
+        y: v2026[peakIdx],
+        text: `<b>Puncak (${records[peakIdx].hari_posko})</b>`,
+        showarrow: false,
+        yshift: 16,
+        font: { size: 10.5, color: isDark ? '#E2E8F0' : '#003882', family: 'Plus Jakarta Sans' }
+      };
+
+  const annotations = [peakAnnotation];
 
   if (idxNatal >= 0) {
     shapes.push({
@@ -468,18 +572,18 @@ function renderHarianPlotlyChart(records) {
       x0: xLabels[idxNatal],
       x1: xLabels[idxNatal],
       y0: 0,
-      y1: 1,
+      y1: 0.96,
       yref: 'paper',
-      line: { color: 'rgba(244, 63, 94, 0.35)', width: 1.2, dash: 'dash' }
+      line: { color: 'rgba(244, 63, 94, 0.32)', width: 1.2, dash: 'dash' }
     });
     annotations.push({
       x: xLabels[idxNatal],
-      y: 1,
+      y: 0.98,
       yref: 'paper',
+      yanchor: 'bottom',
       text: 'Natal (25 Des)',
       showarrow: false,
-      font: { size: 10, color: isDark ? '#FDA4AF' : '#E11D48', family: 'Plus Jakarta Sans', weight: '600' },
-      yshift: 12
+      font: { size: 10, color: isDark ? '#FDA4AF' : '#E11D48', family: 'Plus Jakarta Sans', weight: '600' }
     });
   }
 
@@ -489,28 +593,28 @@ function renderHarianPlotlyChart(records) {
       x0: xLabels[idxTahunBaru],
       x1: xLabels[idxTahunBaru],
       y0: 0,
-      y1: 1,
+      y1: 0.96,
       yref: 'paper',
-      line: { color: 'rgba(139, 92, 246, 0.35)', width: 1.2, dash: 'dash' }
+      line: { color: 'rgba(139, 92, 246, 0.32)', width: 1.2, dash: 'dash' }
     });
     annotations.push({
       x: xLabels[idxTahunBaru],
-      y: 1,
+      y: 0.98,
       yref: 'paper',
+      yanchor: 'bottom',
       text: 'Tahun Baru (1 Jan)',
       showarrow: false,
-      font: { size: 10, color: isDark ? '#C4B5FD' : '#7C3AED', family: 'Plus Jakarta Sans', weight: '600' },
-      yshift: 12
+      font: { size: 10, color: isDark ? '#C4B5FD' : '#7C3AED', family: 'Plus Jakarta Sans', weight: '600' }
     });
   }
 
-  // Hitung rentang Y agar label "Puncak" bernapas lega di atas
+  // Hitung rentang Y pas & proporsional (~22% headroom di atas puncak — penuh tapi lega dari Legend)
   const allVals = [...v2024, ...v2025, ...v2026].filter(v => typeof v === 'number' && !isNaN(v));
   const maxVal = Math.max(...allVals, 1);
   const minVal = Math.min(...allVals, 0);
   const yRange = isBar
-    ? [0, maxVal * 1.18]
-    : [Math.max(0, minVal * 0.88), maxVal * 1.15];
+    ? [0, maxVal * 1.22]
+    : [Math.max(0, minVal * 0.82), maxVal * 1.19];
 
   const layout = {
     barmode: 'group',
@@ -527,7 +631,7 @@ function renderHarianPlotlyChart(records) {
       orientation: 'h',
       x: 0.5,
       xanchor: 'center',
-      y: 1.15,
+      y: 1.16,
       font: { family: 'Plus Jakarta Sans', size: 11, color: isDark ? '#E2E8F0' : '#334155' }
     },
     xaxis: {
@@ -554,8 +658,8 @@ function renderHarianPlotlyChart(records) {
     },
     shapes: shapes,
     annotations: annotations,
-    margin: { t: 54, b: 52, l: 88, r: 22 },
-    height: 410,
+    margin: { t: 62, b: 52, l: 88, r: 22 },
+    height: 415,
     paper_bgcolor: 'transparent',
     plot_bgcolor: 'transparent'
   };
@@ -578,7 +682,7 @@ function renderHarianTable(records) {
 
   if (badgeTitle) {
     const unitLabel = harianState.metric === 'penumpang' ? 'Penumpang' : 'Sarana / Kendaraan';
-    badgeTitle.innerText = `Data Rinci Deret Waktu: ${harianState.mode} (${unitLabel})`;
+    badgeTitle.innerText = `Data Rinci Deret Waktu: ${getActiveHarianLabel()} (${unitLabel})`;
   }
 
   // Temukan hari puncak tertinggi moda aktif
@@ -631,8 +735,7 @@ function exportHarianCSV() {
   const data = window.DSS_STATE.data;
   if (!data) return;
 
-  const dataset = harianState.metric === 'penumpang' ? data.harian_penumpang : data.harian_sarana;
-  const records = dataset.data[harianState.mode] || [];
+  const records = getActiveHarianRecords(data);
   if (records.length === 0) return;
 
   const header = ['Hari_Operasional', 'Tanggal', 'Hari_Pekan', 'Volume_2024', 'Volume_2025', 'Proyeksi_2026', 'Pertumbuhan_Pct', 'Selisih_Volume'];

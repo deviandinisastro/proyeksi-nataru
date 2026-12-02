@@ -8,14 +8,14 @@
 
 let executiveRendered = false;
 
-// Palet Resmi INA Digital untuk 5 Moda Penumpang
+// Palet Analogous INA Digital (5 Gradasi Lembut Biru–Azure–Cerulean–Teal–Ice, 100% Harmonis & Sejuk di Mata)
 const INA_MODA_COLORS = {
-  'Angkutan Udara': '#0284C7',     // Sky / Azure Primary
-  'Kereta Api': '#EA580C',         // Warm Orange
-  'Angkutan Penyeberangan (SDP)': '#7C3AED', // Purple
-  'Angkutan SDP': '#7C3AED',
-  'Angkutan Jalan': '#059669',     // Emerald Green
-  'Angkutan Laut': '#003882'       // Deep Navy Blue
+  'Angkutan Udara': '#1A56A8',               // INA Soft Navy (Terbesar #1)
+  'Kereta Api': '#388AEB',                   // INA Digital Azure (#2)
+  'Angkutan Penyeberangan (SDP)': '#52B2CF', // Soft Cerulean Aqua (#3)
+  'Angkutan SDP': '#52B2CF',
+  'Angkutan Jalan': '#5EBA9F',               // Soft Seafoam Teal (#4)
+  'Angkutan Laut': '#9CC2EB'                 // Soft Ice Periwinkle (#5)
 };
 
 function renderExecutiveModule() {
@@ -167,29 +167,50 @@ function renderModaShareSection(makroList, makroSaranaList = []) {
   const values = sortedMakro.map(m => m.proyeksi_2026);
   const colors = sortedMakro.map(m => INA_MODA_COLORS[m.label] || INA_MODA_COLORS[m.moda] || m.color);
 
-  // Plotly 2D Donut Chart (Standar HCI & Visualisasi Data Pemerintah)
+  const totalProyeksi = values.reduce((a, b) => a + (b || 0), 0);
+  const totalJtStr = (totalProyeksi / 1e6).toFixed(2).replace('.', ',') + ' Jt';
+  // Kontras teks lembut di tiap slice (gelap pada slice biru es terang, putih pada slice medium/dalam)
+  const sliceTextColors = colors.map(c => c === '#9CC2EB' ? '#0F294A' : '#FFFFFF');
+
+  // Plotly 2D Donut Chart Modern, Ramping, Lembut & Berkelas (INA Digital Style)
   const plotData = [{
     values: values,
     labels: labels,
     type: 'pie',
-    hole: 0.58,
+    hole: 0.63,
+    sort: false,
+    direction: 'clockwise',
+    rotation: 0,
     marker: {
       colors: colors,
-      line: { color: isDark ? '#131D31' : '#FFFFFF', width: 2 }
+      line: { color: isDark ? '#0F172A' : '#FFFFFF', width: 3 }
     },
     textinfo: 'percent',
     textposition: 'inside',
-    insidetextfont: { color: '#FFFFFF', size: 12, family: 'Plus Jakarta Sans', weight: 'bold' },
+    insidetextorientation: 'horizontal',
+    insidetextfont: { color: sliceTextColors, size: 10.5, family: 'Plus Jakarta Sans', weight: '600' },
     hoverinfo: 'label+value+percent',
     hovertemplate: '<b>%{label}</b><br>Proyeksi: %{value:,.0f} orang<br>Pangsa: %{percent}<extra></extra>'
   }];
 
   const layout = {
     showlegend: false,
-    margin: { t: 10, b: 10, l: 10, r: 10 },
+    margin: { t: 12, b: 12, l: 12, r: 12 },
     height: 260,
     paper_bgcolor: 'transparent',
     plot_bgcolor: 'transparent',
+    annotations: [
+      {
+        text: `<b style="font-size:20px;color:${isDark ? '#E2E8F0' : '#003882'}">${totalJtStr}</b><br><span style="font-size:10.5px;color:${isDark ? '#94A3B8' : '#64748B'}">Total Penumpang</span>`,
+        x: 0.5,
+        y: 0.5,
+        xref: 'paper',
+        yref: 'paper',
+        showarrow: false,
+        align: 'center',
+        font: { family: 'Plus Jakarta Sans' }
+      }
+    ],
     hoverlabel: {
       bgcolor: isDark ? '#1E293B' : '#FFFFFF',
       bordercolor: isDark ? '#334155' : '#E2E8F0',
@@ -533,7 +554,7 @@ function renderCriticalInfrastructureSection(tolList, asdpList) {
           <div>
             <div class="flex items-start justify-between gap-2 mb-2">
               <h4 class="text-xs font-bold text-gov-navy leading-snug">${a.lintas}</h4>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200 shrink-0">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 shrink-0">
                 Proyeksi ASDP
               </span>
             </div>
