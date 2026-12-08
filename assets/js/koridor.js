@@ -846,6 +846,15 @@ function renderJaringanTable(filteredData, isTol, totalCount) {
     counterEl.textContent = `Menampilkan ${filteredData.length} dari ${totalCount} ${typeLabel}${provSuffix}`;
   }
 
+  const abbrevEl = document.getElementById('jaringan-abbrev-text');
+  if (abbrevEl) {
+    if (isTol) {
+      abbrevEl.innerHTML = `<strong class="text-slate-700 dark:text-slate-200">Keterangan:</strong> <strong>GT</strong> = Gerbang Tol (titik pantau keluar/masuk jaringan jalan tol nasional).`;
+    } else {
+      abbrevEl.innerHTML = `<strong class="text-slate-700 dark:text-slate-200">Keterangan:</strong> <strong>AtMS</strong> = <em>Arterial Traffic Management System</em> (pantau jalan arteri non-tol) &middot; <strong>TC</strong> = <em>Traffic Counting</em> (sensor hitung kendaraan) &middot; <strong>A / B (1 / 2)</strong> = dua arah lajur berlawanan.`;
+    }
+  }
+
   if (filteredData.length === 0) {
     tbody.innerHTML = `
       <tr>

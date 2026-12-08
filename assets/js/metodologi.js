@@ -127,10 +127,10 @@ const MATRIKS_INDIKATOR_DATA = [
   {
     indikator: '12. Simpul Terpadat & Jalur Pantau Utama',
     satuan: 'lokasi',
-    jalan: 'Term. Purabaya (Surabaya)',
-    ka: 'St. Pasar Senen (Jakarta)',
+    jalan: 'Term. Purboyo (Madiun)',
+    ka: 'St. Yogyakarta (DIY)',
     udara: 'Bandara Soetta (CGK)',
-    asdp: 'Pel. Merak (Banten)',
+    asdp: 'Pel. Bakauheni (Lampung)',
     laut: 'Pel. Batam (Kep. Riau)',
     total: '1.212 Simpul'
   }
@@ -138,9 +138,34 @@ const MATRIKS_INDIKATOR_DATA = [
 
 const GLOSARIUM_DATA = [
   {
-    istilah: 'SIASATI',
-    kepanjangan: 'Sistem Informasi Angkutan dan Sarana Transportasi Indonesia',
-    definisi: 'Sistem basis data terpadu Kementerian Perhubungan RI yang menghimpun log data mobilitas harian 5 moda secara berkesinambungan di seluruh simpul pantau nasional.'
+    istilah: 'Portal Strategi Kemenhub',
+    kepanjangan: 'Sistem Informasi & Integrasi Data Transportasi Nasional (strategi.kemenhub.go.id)',
+    definisi: 'Portal basis data terpadu Pusdatin Kementerian Perhubungan RI yang menghimpun log data mobilitas harian penumpang, sarana, dan simpul pantau nasional lintas matra selama masa posko.'
+  },
+  {
+    istilah: 'Keberangkatan (Penumpang)',
+    kepanjangan: 'Metrik Pencatatan Penumpang Berangkat di Simpul Asal',
+    definisi: 'Standar penghitungan volume penumpang saat berangkat dari simpul asal guna mencegah penghitungan ganda (double counting). Arus balik tetap tercatat penuh sebagai keberangkatan dari kota tujuan kembali menuju kota asal.'
+  },
+  {
+    istilah: 'AtMS',
+    kepanjangan: 'Arterial Traffic Management System',
+    definisi: 'Sistem pemantauan dan manajemen lalu lintas berbasis kamera CCTV, detektor ruas, dan perangkat digital milik Ditjen Perhubungan Darat Kemenhub pada jaringan jalan arteri (non-tol) nasional.'
+  },
+  {
+    istilah: 'TC (Traffic Counting)',
+    kepanjangan: 'Sensor Penghitung Volume Lalu Lintas Otomatis (Arah A / B)',
+    definisi: 'Perangkat sensor atau kamera analitik penghitung jumlah kendaraan otomatis yang terpasang pada titik pantau jalan arteri (AtMS). Kode Arah A / B atau 1 / 2 menandakan dua lajur arah pergerakan kendaraan yang berlawanan.'
+  },
+  {
+    istilah: 'R2 / R4 / Truk S3+',
+    kepanjangan: 'Klasifikasi Golongan Kendaraan Penyeberangan ASDP',
+    definisi: 'Pengelompokan kendaraan pada lintas penyeberangan menjadi Sepeda Motor (Roda 2 / R2), Mobil Pribadi (Roda 4 / R4), dan Truk Logistik Sumbu 3 atau lebih (Truk S3+) untuk perencanaan muatan kapal dan pembagian dermaga.'
+  },
+  {
+    istilah: 'Buffer Zone & Ciwandan/BBJ',
+    kepanjangan: 'Zona Penyangga Antrean & Pelabuhan Kontinjensi Logistik',
+    definisi: 'Kantong parkir penahan antrean kendaraan sebelum masuk Pelabuhan Merak (misalnya Rest Area KM 43 & KM 68A) yang dipadukan dengan pengalihan truk logistik sumbu 3+ ke Pelabuhan Ciwandan dan BBJ Bojonegara agar arus penumpang tetap lancar.'
   },
   {
     istilah: 'PDP',
